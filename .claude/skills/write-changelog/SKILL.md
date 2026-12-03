@@ -36,18 +36,18 @@ Write for someone reading the file once, quickly, right before upgrading.
 
 A change is breaking when an app that builds and works today can fail to build, or behave differently, after upgrading without changing its own code. [CONTRIBUTING.md](../../../CONTRIBUTING.md) asks for these to be called out "including ones the compiler won't catch":
 
-- a public type, method, parameter or property removed or renamed, or its signature changed (as `AuthgearDelegate.authgearSessionStateDidChange(_:reason:)` in 3.0.0)
+- a public type, method, parameter or property removed or renamed, or its signature changed
 - a new requirement on a public protocol without a default in a `public extension`, or a new case on a public enum apps may `switch` over
 - a changed default, stricter validation, a different error for the same failure, or a handler now called on a different queue
-- a removed install method (CocoaPods support, removed in Unreleased) or a removed distribution format (the prebuilt framework)
+- a removed install method (such as CocoaPods) or a removed distribution format (such as a prebuilt framework)
 
-**Raised minimum versions** (iOS deployment target, Swift tools version, Xcode) can go under `### Changed` in a minor release when raising them is common practice, as when the current Xcode no longer builds for the old iOS version (the iOS 15.0 entry under Unreleased). Give the new and old value, and the last SDK version that still supports the old one. Use `### Breaking` only when the raise is unusual for the ecosystem.
+**Raised minimum versions** (iOS deployment target, Swift tools version, Xcode) can go under `### Changed` in a minor release when raising them is common practice, as when the current Xcode no longer builds for the old iOS version. Give the new and old value, and the last SDK version that still supports the old one. Use `### Breaking` only when the raise is unusual for the ecosystem.
 
 Put each breaking change under `### Breaking`, and not also under another category (a removed install method is not `Removed`). Say what to do about it. A `### Breaking` entry means the next release is a major version. Prefer deprecating first, and record that under `### Deprecated`.
 
 ### Changes shared with the sibling SDKs
 
-When the same feature lands in authgear-sdk-android, authgear-sdk-flutter or authgear-sdk-js, reuse the wording of the entry already written there where it fits, adjusted to this SDK's API names. The passkey and `resource`/`scopes` entries read almost the same in every SDK's changelog.
+When the same feature lands in authgear-sdk-android, authgear-sdk-flutter or authgear-sdk-js, reuse the wording of the entry already written there where it fits, adjusted to this SDK's API names.
 
 ## Format
 
@@ -69,7 +69,7 @@ When the same feature lands in authgear-sdk-android, authgear-sdk-flutter or aut
 - A released version is `## [X.Y.Z](https://github.com/authgear/authgear-sdk-ios/compare/PREVIOUS...X.Y.Z) (YYYY-MM-DD)`, where `PREVIOUS` is the tag of the release below it, e.g. `## [3.1.0](https://github.com/authgear/authgear-sdk-ios/compare/3.0.0...3.1.0) (2026-11-11)`.
 - Categories, in this order, only when they have entries: `### Breaking`, `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`, `### Security`. No empty headings, and no other names (not `Breaking changes`).
 - Each bullet is `- ` followed by the whole entry on one line. Do not hard-wrap any line in the file.
-- Leave the "Entries below start from the `3.0.0` release" note and older entries as they are.
+- Leave the file's header notes and released entries as they are.
 
 ## Cutting a release
 
