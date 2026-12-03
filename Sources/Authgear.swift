@@ -453,13 +453,11 @@ public class Authgear {
 
     func buildAuthorizationURL(request: OIDCAuthenticationRequest, clientID: String, verifier: CodeVerifier?) throws -> URL {
         let configuration = try apiClient.syncFetchOIDCConfiguration()
-        let queryItems = request.toQueryItems(clientID: clientID, verifier: verifier)
-        var urlComponents = URLComponents(
-            url: configuration.authorizationEndpoint,
-            resolvingAgainstBaseURL: false
-        )!
-        urlComponents.queryItems = queryItems
-        return urlComponents.url!
+        return request.toURL(
+            authorizationEndpoint: configuration.authorizationEndpoint,
+            clientID: clientID,
+            verifier: verifier
+        )
     }
 
     private func reauthenticateWithASWebAuthenticationSession(
