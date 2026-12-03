@@ -10,6 +10,18 @@ of earlier releases.
 
 ## [Unreleased]
 
+### Breaking
+
+- CocoaPods support is removed, because CocoaPods is reaching end of life.
+  `Authgear.podspec` is removed, so installing with
+  `pod 'Authgear', :git => ...` works only up to `3.1.0`. Install the SDK
+  with Swift Package Manager from
+  `https://github.com/authgear/authgear-sdk-ios.git` instead.
+- The minimum supported iOS version is now 15.0 (was 11.0 for Swift Package
+  Manager and 12.0 for the prebuilt framework). Recent Xcode versions no longer
+  build for iOS versions below 15.0. Apps that still support iOS 11 to 14 can
+  keep using `3.1.0`.
+
 ### Added
 
 - On iOS 16+, `WKWebViewUIImplementation` provides `authgearBridge` to the
@@ -24,20 +36,8 @@ of earlier releases.
   `localhost`. A listed page can show the passkey sheet in the app, so list
   only origins you control.
 
-### Removed
-
-- CocoaPods support, because CocoaPods is reaching end of life.
-  `Authgear.podspec` is removed, so installing with
-  `pod 'Authgear', :git => ...` works only up to `3.1.0`. Install the SDK
-  with Swift Package Manager from
-  `https://github.com/authgear/authgear-sdk-ios.git` instead.
-
 ### Changed
 
-- The minimum supported iOS version is now 15.0 (was 11.0 for Swift Package
-  Manager and 12.0 for the prebuilt framework). Recent Xcode versions no longer
-  build for iOS versions below 15.0. Apps that still support iOS 11 to 14 can
-  keep using `3.1.0`.
 - The example app now uses Swift Package Manager instead of CocoaPods. CocoaPods
   is no longer needed to build or test this repository.
 
