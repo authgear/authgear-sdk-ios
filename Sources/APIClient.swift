@@ -178,6 +178,15 @@ struct OIDCAuthenticationRequest {
 
         return queryItems
     }
+
+    func toURL(authorizationEndpoint: URL, clientID: String, verifier: CodeVerifier?) -> URL {
+        var urlComponents = URLComponents(
+            url: authorizationEndpoint,
+            resolvingAgainstBaseURL: false
+        )!
+        urlComponents.queryItems = toQueryItems(clientID: clientID, verifier: verifier)
+        return urlComponents.url!
+    }
 }
 
 struct OIDCTokenResponse: Decodable {
