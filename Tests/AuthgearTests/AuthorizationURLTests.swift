@@ -177,7 +177,7 @@ final class AuthorizationURLTests: XCTestCase {
         let url = authenticateURL(
             authenticateOptions(
                 redirectURI: "https://example.com/callback?from=app&lang=en",
-                xState: "a b&c=d%e#f",
+                xState: "a+b c&d=e%f#g",
                 loginHint: "user+tag@example.com"
             ),
             verifier: CodeVerifier()
@@ -185,9 +185,7 @@ final class AuthorizationURLTests: XCTestCase {
 
         let query = try serverQuery(url)
         XCTAssertEqual(query["redirect_uri"], "https://example.com/callback?from=app&lang=en")
-        XCTAssertEqual(query["x_state"], "a b&c=d%e#f")
-        // Known bug: URLComponents leaves + unencoded, and the server reads it as a space.
-        XCTExpectFailure("+ in a query value reaches the server as a space")
+        XCTAssertEqual(query["x_state"], "a+b c&d=e%f#g")
         XCTAssertEqual(query["login_hint"], "user+tag@example.com")
     }
 

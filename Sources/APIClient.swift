@@ -185,6 +185,9 @@ struct OIDCAuthenticationRequest {
             resolvingAgainstBaseURL: false
         )!
         urlComponents.queryItems = toQueryItems(clientID: clientID, verifier: verifier)
+        // URLComponents leaves + as is, but the server reads + in a query as a space.
+        urlComponents.percentEncodedQuery = urlComponents.percentEncodedQuery?
+            .replacingOccurrences(of: "+", with: "%2B")
         return urlComponents.url!
     }
 }

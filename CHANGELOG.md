@@ -8,6 +8,10 @@ Entries below start from the `3.0.0` release; see the git tags for the history o
 
 ## Unreleased
 
+### Fixed
+
+- A `+` in a value sent in the authorization URL, such as `xState`, reached the server as a space. It is now sent as `+`.
+
 ## [4.0.0](https://github.com/authgear/authgear-sdk-ios/compare/3.1.0...4.0.0) (2026-12-03)
 
 ### Breaking
