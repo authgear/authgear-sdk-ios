@@ -44,6 +44,7 @@
 		OBJ_42 /* XCTestManifests.swift in Sources */ = {isa = PBXBuildFile; fileRef = OBJ_12 /* XCTestManifests.swift */; };
 		C7E5A0012F2A000100A1B2C3 /* AuthorizationURLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E5A0002F2A000100A1B2C3 /* AuthorizationURLTests.swift */; };
 		C7E5A0032F2A000100A1B2C3 /* FormBodyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E5A0022F2A000100A1B2C3 /* FormBodyTests.swift */; };
+		C7E5A0052F2A000100A1B2C3 /* RefreshAccessTokenIfNeededTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E5A0042F2A000100A1B2C3 /* RefreshAccessTokenIfNeededTests.swift */; };
 		OBJ_44 /* Authgear.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = "Authgear::Authgear::Product" /* Authgear.framework */; };
 /* End PBXBuildFile section */
 
@@ -105,6 +106,7 @@
 		OBJ_12 /* XCTestManifests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XCTestManifests.swift; sourceTree = "<group>"; };
 		C7E5A0002F2A000100A1B2C3 /* AuthorizationURLTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationURLTests.swift; sourceTree = "<group>"; };
 		C7E5A0022F2A000100A1B2C3 /* FormBodyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormBodyTests.swift; sourceTree = "<group>"; };
+		C7E5A0042F2A000100A1B2C3 /* RefreshAccessTokenIfNeededTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshAccessTokenIfNeededTests.swift; sourceTree = "<group>"; };
 		OBJ_17 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		OBJ_6 /* Package.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; path = Package.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -162,6 +164,7 @@
 				OBJ_11 /* AuthgearTests.swift */,
 				C7E5A0002F2A000100A1B2C3 /* AuthorizationURLTests.swift */,
 				C7E5A0022F2A000100A1B2C3 /* FormBodyTests.swift */,
+				C7E5A0042F2A000100A1B2C3 /* RefreshAccessTokenIfNeededTests.swift */,
 				OBJ_12 /* XCTestManifests.swift */,
 			);
 			name = AuthgearTests;
@@ -360,6 +363,7 @@
 				OBJ_41 /* AuthgearTests.swift in Sources */,
 				C7E5A0012F2A000100A1B2C3 /* AuthorizationURLTests.swift in Sources */,
 				C7E5A0032F2A000100A1B2C3 /* FormBodyTests.swift in Sources */,
+				C7E5A0052F2A000100A1B2C3 /* RefreshAccessTokenIfNeededTests.swift in Sources */,
 				OBJ_42 /* XCTestManifests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -1495,6 +1495,7 @@ public class Authgear {
     public func refreshAccessTokenIfNeeded(
         handler: @escaping VoidCompletionHandler
     ) {
+        let handler = withMainQueueHandler(handler)
         accessTokenRefreshQueue.async {
             self.accessTokenRefreshLock.lock()
             func complete(_ result: Result<Void, Error>) {
