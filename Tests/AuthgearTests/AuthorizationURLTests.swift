@@ -6,11 +6,14 @@ final class AuthorizationURLTests: XCTestCase {
     private let authorizationEndpoint = URL(string: "https://auth.example.com/oauth2/authorize")!
     private let fullAccessScopes = "openid offline_access https://authgear.com/scopes/full-access"
 
-    /// The query decoded the way the server decodes it (Go's url.ParseQuery: + is a space).
+    /// The query decoded the way the server decodes it (Go's url.ParseQuery: + is a space, and a pair with an unencoded ; is dropped).
     private func serverQuery(_ url: URL) throws -> [String: String] {
         let query = try XCTUnwrap(URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedQuery)
         var result = [String: String]()
         for pair in query.split(separator: "&") {
+            if pair.contains(";") {
+                continue
+            }
             let parts = pair.split(separator: "=", maxSplits: 1).map {
                 String($0).replacingOccurrences(of: "+", with: " ").removingPercentEncoding ?? String($0)
             }
@@ -177,7 +180,7 @@ final class AuthorizationURLTests: XCTestCase {
         let url = authenticateURL(
             authenticateOptions(
                 redirectURI: "https://example.com/callback?from=app&lang=en",
-                xState: "a+b c&d=e%f#g",
+                xState: "a+b c&d=e%f#g;h",
                 loginHint: "user+tag@example.com"
             ),
             verifier: CodeVerifier()
@@ -185,7 +188,7 @@ final class AuthorizationURLTests: XCTestCase {
 
         let query = try serverQuery(url)
         XCTAssertEqual(query["redirect_uri"], "https://example.com/callback?from=app&lang=en")
-        XCTAssertEqual(query["x_state"], "a+b c&d=e%f#g")
+        XCTAssertEqual(query["x_state"], "a+b c&d=e%f#g;h")
         XCTAssertEqual(query["login_hint"], "user+tag@example.com")
     }
 

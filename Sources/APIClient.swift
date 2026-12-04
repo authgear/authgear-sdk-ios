@@ -184,10 +184,10 @@ struct OIDCAuthenticationRequest {
             url: authorizationEndpoint,
             resolvingAgainstBaseURL: false
         )!
-        urlComponents.queryItems = toQueryItems(clientID: clientID, verifier: verifier)
-        // URLComponents leaves + as is, but the server reads + in a query as a space.
-        urlComponents.percentEncodedQuery = urlComponents.percentEncodedQuery?
-            .replacingOccurrences(of: "+", with: "%2B")
+        // URLComponents leaves + and ; as is, but the server reads + as a space and drops a pair with ;.
+        urlComponents.percentEncodedQueryItems = toQueryItems(clientID: clientID, verifier: verifier).map {
+            URLQueryItem(name: $0.name.encodeAsQueryComponent()!, value: $0.value?.encodeAsQueryComponent()!)
+        }
         return urlComponents.url!
     }
 }
