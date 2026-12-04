@@ -39,6 +39,7 @@ This repository is the Authgear SDK for iOS (Swift, distributed through Swift Pa
   - **Fail:** pass it to the caller with `handler(.failure(wrapError(error: error)))`.
   - **Carry on:** only for best-effort cleanup, with a comment saying why. The SDK has no logger, so nobody will see the error; do not use this for anything the caller relies on.
   - **Tolerate an expected error:** match that one case and let every other one through, as treating only `errSecItemNotFound` as success when deleting a keychain item. A bare `try?` or `catch {}` on a call whose failure matters is none of these.
+- A mistake the developer must fix in their code, such as passing a value a method cannot accept, fails with `AuthgearError.runtimeError`, whose message says what is wrong and how to fix it. Add an error type or case only for a condition the app can catch at runtime and handle.
 - Never hard-code a string literal that is already defined as a constant or enum (grant types, response types, token types, the code challenge method).
 - Keep logic that needs no UIKit/WebKit in pure, internal functions so it can be unit tested (`@testable import Authgear`).
 
@@ -57,11 +58,11 @@ Integration code is whatever builds or reads what crosses a boundary: the author
 - **The public API is a contract.** Anything declared `public` in `Sources/` is API; everything else is internal. Additive changes (a new method, a new parameter with a default value, a new type) are minor. These are breaking and need a MAJOR version (see CONTRIBUTING.md):
   - removing or renaming a public symbol, or changing a public signature or parameter label;
   - adding a requirement to a public protocol without a default implementation in a `public extension`;
-  - adding a case to a public enum, which breaks apps that switch over it exhaustively;
+  - adding a case to a public enum, which breaks apps that switch over it exhaustively, unless the enum is open: it has an `unknown` case that keeps the raw value, and its doc comment says it may gain cases in a minor release and that apps must keep a `default` branch;
   - behaviour an app may rely on: a changed default, stricter validation, a different error for the same input, a handler called on a different queue.
   Prefer `@available(*, deprecated, message: ...)` over removal.
 - **Supported platforms.** The minimum iOS version in `Package.swift` and `IPHONEOS_DEPLOYMENT_TARGET` in `Authgear.xcodeproj` must agree. APIs newer than the minimum need `if #available` / `@available`. Raising the minimum goes under `### Changed` in CHANGELOG when it is common practice (current Xcode no longer builds for the old version); removing an install method is `### Breaking` (see `write-changelog`).
-- **Threading.** Public methods take completion handlers. Work runs on the container's worker queue; handlers and `AuthgearDelegate` callbacks are called on the main queue, on every path. Touch UIKit/WebKit only on the main queue.
+- **Threading.** Public methods take completion handlers. Work runs on the container's worker queue; handlers and `AuthgearDelegate` callbacks are called on the main queue, on every path. A new public method may be `async throws`; it then also gets an overload with the same parameters plus `handler`, which calls the async version and calls `handler` on the main queue. Existing completion-handler methods stay as they are. Touch UIKit/WebKit only on the main queue.
 - **Secrets.** Never log or put tokens, refresh tokens, ID tokens, device secrets, authorization codes or private keys into error messages. Tokens and keys go to the keychain, never `UserDefaults`. Changing keychain keys or query attributes moves where existing sessions are stored, which signs users out on upgrade.
 - **New files** go in `Sources/` or `Tests/` (picked up by SPM) **and** in the matching target of `Authgear.xcodeproj`, which `make test` and `make xcframework` build. A file missing from the project compiles with SPM but its tests never run.
 - **Example app.** Keep `example/` compiling when the public API changes, and expose new features in it.
