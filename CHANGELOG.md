@@ -10,7 +10,7 @@ Entries below start from the `3.0.0` release; see the git tags for the history o
 
 ### Fixed
 
-- A `+` in a value sent in the authorization URL, such as `xState`, reached the server as a space. It is now sent as `+`.
+- A `+` or `;` in a value sent in the authorization URL, such as `xState`, reached the server changed: `+` became a space, and a parameter with `;` was dropped. These values are now sent as given.
 - A `+`, `&` or `;` in a value sent in the body of a token, logout or WeChat login request, such as a `redirectURI` or `resource`, reached the server changed: `+` became a space, `&` split the value, and a parameter with `;` was dropped. These values are now sent as given.
 
 ## [4.0.0](https://github.com/authgear/authgear-sdk-ios/compare/3.1.0...4.0.0) (2026-12-03)
