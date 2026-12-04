@@ -37,7 +37,7 @@ Write for someone reading the file once, quickly, right before upgrading.
 A change is breaking when an app that builds and works today can fail to build, or behave differently, after upgrading without changing its own code. [CONTRIBUTING.md](../../../CONTRIBUTING.md) asks for these to be called out "including ones the compiler won't catch":
 
 - a public type, method, parameter or property removed or renamed, or its signature changed
-- a new requirement on a public protocol without a default in a `public extension`, or a new case on a public enum apps may `switch` over
+- a new requirement on a public protocol without a default in a `public extension`, or a new case on a public enum apps may `switch` over. An open enum is the exception: one with an `unknown` case whose doc comment says it may gain cases in a minor release. A new case on it goes under `### Added`
 - a changed default, stricter validation, a different error for the same failure, or a handler now called on a different queue
 - a removed install method (such as CocoaPods) or a removed distribution format (such as a prebuilt framework)
 
