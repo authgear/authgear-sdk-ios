@@ -179,13 +179,22 @@ final class AuthflowSerializationTests: XCTestCase {
     }
 
     func testAnInvalidLinkIsRejectedBeforeAnyRequest() async throws {
-        do {
-            _ = try await makeAuthgear(name: "a").authflow.accountRecoveryWithLink(XCTUnwrap(URL(string: "https://auth.example.com/reset_password")))
-            XCTFail("did not throw")
-        } catch AuthflowError.invalidLink {
-            // expected
-        } catch {
-            XCTFail("\(error)")
+        let authflow = makeAuthgear(name: "a").authflow
+        let link = try XCTUnwrap(URL(string: "https://auth.example.com/flows/verify_login_link"))
+        let calls: [(String, () async throws -> Void)] = [
+            ("accountRecoveryWithLink", { _ = try await authflow.accountRecoveryWithLink(link) }),
+            ("inspectLoginLink", { try await authflow.inspectLoginLink(link) }),
+            ("approveLoginLink", { try await authflow.approveLoginLink(link) })
+        ]
+        for (name, call) in calls {
+            do {
+                try await call()
+                XCTFail("\(name) did not throw")
+            } catch AuthflowError.invalidLink {
+                // expected
+            } catch {
+                XCTFail("\(name): \(error)")
+            }
         }
     }
 }
