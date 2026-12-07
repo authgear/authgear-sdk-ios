@@ -57,6 +57,9 @@
 		AF1D00122F2A000100A1B2C3 /* AuthflowInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00112F2A000100A1B2C3 /* AuthflowInput.swift */; };
 		AF1D00142F2A000100A1B2C3 /* AuthflowInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00132F2A000100A1B2C3 /* AuthflowInputTests.swift */; };
 		AF1D00162F2A000100A1B2C3 /* TokenRequestBodyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00152F2A000100A1B2C3 /* TokenRequestBodyTests.swift */; };
+		AF1D00182F2A000100A1B2C3 /* AuthflowRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00172F2A000100A1B2C3 /* AuthflowRequests.swift */; };
+		AF1D001A2F2A000100A1B2C3 /* AuthflowLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00192F2A000100A1B2C3 /* AuthflowLink.swift */; };
+		AF1D001C2F2A000100A1B2C3 /* AuthflowRequestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D001B2F2A000100A1B2C3 /* AuthflowRequestTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -131,6 +134,9 @@
 		AF1D00112F2A000100A1B2C3 /* AuthflowInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowInput.swift; sourceTree = "<group>"; };
 		AF1D00132F2A000100A1B2C3 /* AuthflowInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowInputTests.swift; sourceTree = "<group>"; };
 		AF1D00152F2A000100A1B2C3 /* TokenRequestBodyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenRequestBodyTests.swift; sourceTree = "<group>"; };
+		AF1D00172F2A000100A1B2C3 /* AuthflowRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowRequests.swift; sourceTree = "<group>"; };
+		AF1D00192F2A000100A1B2C3 /* AuthflowLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowLink.swift; sourceTree = "<group>"; };
+		AF1D001B2F2A000100A1B2C3 /* AuthflowRequestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowRequestTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -191,6 +197,7 @@
 				AF1D000F2F2A000100A1B2C3 /* AuthflowDecodingTests.swift */,
 				AF1D00132F2A000100A1B2C3 /* AuthflowInputTests.swift */,
 				AF1D00152F2A000100A1B2C3 /* TokenRequestBodyTests.swift */,
+				AF1D001B2F2A000100A1B2C3 /* AuthflowRequestTests.swift */,
 			);
 			name = AuthgearTests;
 			path = Tests/AuthgearTests;
@@ -273,6 +280,8 @@
 				AF1D000B2F2A000100A1B2C3 /* AuthflowStateContext.swift */,
 				AF1D000D2F2A000100A1B2C3 /* AuthflowResponse.swift */,
 				AF1D00112F2A000100A1B2C3 /* AuthflowInput.swift */,
+				AF1D00172F2A000100A1B2C3 /* AuthflowRequests.swift */,
+				AF1D00192F2A000100A1B2C3 /* AuthflowLink.swift */,
 			);
 			path = authflow;
 			sourceTree = "<group>";
@@ -402,6 +411,8 @@
 				AF1D000C2F2A000100A1B2C3 /* AuthflowStateContext.swift in Sources */,
 				AF1D000E2F2A000100A1B2C3 /* AuthflowResponse.swift in Sources */,
 				AF1D00122F2A000100A1B2C3 /* AuthflowInput.swift in Sources */,
+				AF1D00182F2A000100A1B2C3 /* AuthflowRequests.swift in Sources */,
+				AF1D001A2F2A000100A1B2C3 /* AuthflowLink.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -417,6 +428,7 @@
 				AF1D00102F2A000100A1B2C3 /* AuthflowDecodingTests.swift in Sources */,
 				AF1D00142F2A000100A1B2C3 /* AuthflowInputTests.swift in Sources */,
 				AF1D00162F2A000100A1B2C3 /* TokenRequestBodyTests.swift in Sources */,
+				AF1D001C2F2A000100A1B2C3 /* AuthflowRequestTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

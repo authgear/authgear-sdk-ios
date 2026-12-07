@@ -32,7 +32,12 @@ struct CodeVerifier {
     let codeChallenge: String
 
     init() {
-        self.value = CodeVerifier.generateValue()
+        self.init(value: CodeVerifier.generateValue())
+    }
+
+    /// A verifier generated earlier, such as one saved with a flow state.
+    init(value: String) {
+        self.value = value
         self.codeChallenge = CodeVerifier.computeCodeChallenge(value)
     }
 }
