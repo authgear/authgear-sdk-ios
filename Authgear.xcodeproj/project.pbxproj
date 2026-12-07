@@ -56,6 +56,7 @@
 		AF1D00102F2A000100A1B2C3 /* AuthflowDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D000F2F2A000100A1B2C3 /* AuthflowDecodingTests.swift */; };
 		AF1D00122F2A000100A1B2C3 /* AuthflowInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00112F2A000100A1B2C3 /* AuthflowInput.swift */; };
 		AF1D00142F2A000100A1B2C3 /* AuthflowInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00132F2A000100A1B2C3 /* AuthflowInputTests.swift */; };
+		AF1D00162F2A000100A1B2C3 /* TokenRequestBodyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00152F2A000100A1B2C3 /* TokenRequestBodyTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -129,6 +130,7 @@
 		AF1D000F2F2A000100A1B2C3 /* AuthflowDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowDecodingTests.swift; sourceTree = "<group>"; };
 		AF1D00112F2A000100A1B2C3 /* AuthflowInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowInput.swift; sourceTree = "<group>"; };
 		AF1D00132F2A000100A1B2C3 /* AuthflowInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowInputTests.swift; sourceTree = "<group>"; };
+		AF1D00152F2A000100A1B2C3 /* TokenRequestBodyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenRequestBodyTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -188,6 +190,7 @@
 				OBJ_12 /* XCTestManifests.swift */,
 				AF1D000F2F2A000100A1B2C3 /* AuthflowDecodingTests.swift */,
 				AF1D00132F2A000100A1B2C3 /* AuthflowInputTests.swift */,
+				AF1D00152F2A000100A1B2C3 /* TokenRequestBodyTests.swift */,
 			);
 			name = AuthgearTests;
 			path = Tests/AuthgearTests;
@@ -413,6 +416,7 @@
 				OBJ_42 /* XCTestManifests.swift in Sources */,
 				AF1D00102F2A000100A1B2C3 /* AuthflowDecodingTests.swift in Sources */,
 				AF1D00142F2A000100A1B2C3 /* AuthflowInputTests.swift in Sources */,
+				AF1D00162F2A000100A1B2C3 /* TokenRequestBodyTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

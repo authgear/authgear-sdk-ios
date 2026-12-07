@@ -571,6 +571,16 @@ public class Authgear {
             return urlComponents.url!.absoluteString
         }()
 
+        exchangeCode(code: code, redirectURI: redirectURI, verifier: verifier, handler: handler)
+    }
+
+    /// Exchanges an authorization code for tokens. `redirectURI` is nil for a code from an Authentication Flow.
+    func exchangeCode(
+        code: String,
+        redirectURI: String?,
+        verifier: CodeVerifier,
+        handler: @escaping UserInfoCompletionHandler
+    ) {
         do {
             var xApp2AppDeviceKeyJwt: String?
             if (app2AppOptions.isEnabled) {
@@ -666,6 +676,17 @@ public class Authgear {
             return urlComponents.url!.absoluteString
         }()
 
+        exchangeCodeForReauthentication(code: code, redirectURI: redirectURI, verifier: verifier, handler: handler)
+    }
+
+    /// Exchanges an authorization code from reauthentication, which replaces only the ID token.
+    /// `redirectURI` is nil for a code from an Authentication Flow.
+    func exchangeCodeForReauthentication(
+        code: String,
+        redirectURI: String?,
+        verifier: CodeVerifier,
+        handler: @escaping UserInfoCompletionHandler
+    ) {
         do {
             var xApp2AppDeviceKeyJwt: String?
             if (app2AppOptions.isEnabled) {
@@ -700,11 +721,12 @@ public class Authgear {
 
             let userInfo = try apiClient.syncRequestOIDCUserInfo(accessToken: oidcTokenResponse.accessToken!)
 
-            if let idToken = oidcTokenResponse.idToken {
-                self.idToken = idToken
+            DispatchQueue.main.async {
+                if let idToken = oidcTokenResponse.idToken {
+                    self.idToken = idToken
+                }
+                handler(.success(userInfo))
             }
-
-            return handler(.success(userInfo))
         } catch {
             return handler(.failure(wrapError(error: error)))
         }
@@ -1009,30 +1031,7 @@ public class Authgear {
         let handler = withMainQueueHandler(handler)
         workerQueue.async {
             do {
-                guard let keyId = try self.storage.getAnonymousKeyId(namespace: self.name) else {
-                    return handler(.failure(AuthgearError.anonymousUserNotFound))
-                }
-
-                let tag = "com.authgear.keys.anonymous.\(keyId)"
-                let token = try self.apiClient.syncRequestOAuthChallenge(purpose: "anonymous_request").token
-
-                let header: JWTHeader
-                if let key = try self.jwkStore.loadKey(keyId: keyId, tag: tag) {
-                    header = JWTHeader(typ: .anonymous, jwk: key, includeJWK: false)
-                } else {
-                    let key = try self.jwkStore.generateKey(keyId: keyId, tag: tag)
-                    header = JWTHeader(typ: .anonymous, jwk: key, includeJWK: true)
-                }
-
-                let payload = JWTPayload(challenge: token, action: AnonymousPayloadAction.promote.rawValue)
-
-                let jwt = JWT(header: header, payload: payload)
-
-                let privateKey = try self.jwkStore.loadPrivateKey(tag: tag)!
-
-                let signedJWT = try jwt.sign(with: JWTSigner(privateKey: privateKey))
-
-                let loginHint = "https://authgear.com/login_hint?type=anonymous&jwt=\(signedJWT.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!)"
+                let loginHint = try self.makeAnonymousPromotionLoginHint()
 
                 self.authenticate(
                     AuthenticateOptions(
@@ -1069,6 +1068,34 @@ public class Authgear {
                 handler(.failure(wrapError(error: error)))
             }
         }
+    }
+
+    /// The login_hint that names the anonymous user of this device for promotion. Blocks; call it on the worker queue.
+    func makeAnonymousPromotionLoginHint() throws -> String {
+        guard let keyId = try storage.getAnonymousKeyId(namespace: name) else {
+            throw AuthgearError.anonymousUserNotFound
+        }
+
+        let tag = "com.authgear.keys.anonymous.\(keyId)"
+        let token = try apiClient.syncRequestOAuthChallenge(purpose: "anonymous_request").token
+
+        let header: JWTHeader
+        if let key = try jwkStore.loadKey(keyId: keyId, tag: tag) {
+            header = JWTHeader(typ: .anonymous, jwk: key, includeJWK: false)
+        } else {
+            let key = try jwkStore.generateKey(keyId: keyId, tag: tag)
+            header = JWTHeader(typ: .anonymous, jwk: key, includeJWK: true)
+        }
+
+        let payload = JWTPayload(challenge: token, action: AnonymousPayloadAction.promote.rawValue)
+
+        let jwt = JWT(header: header, payload: payload)
+
+        let privateKey = try jwkStore.loadPrivateKey(tag: tag)!
+
+        let signedJWT = try jwt.sign(with: JWTSigner(privateKey: privateKey))
+
+        return "https://authgear.com/login_hint?type=anonymous&jwt=\(signedJWT.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!)"
     }
 
     public func logout(
