@@ -176,6 +176,32 @@ final class AuthflowLoginLinkConnectionSlot: @unchecked Sendable {
     }
 }
 
+/// How often the websocket pings the server, which answers with a pong.
+let authflowWebSocketPingInterval: UInt64 = 10
+
+/// How long the handshake of the websocket may take before the wait fails.
+let authflowWebSocketHandshakeTimeout: UInt64 = 10
+
+/// Tells whether the server answered the last ping. A connection can die without either side being told, such as
+/// when the device switches networks, and then no message ever arrives. A ping that is still unanswered when the next
+/// one is due means the connection is dead.
+struct AuthflowPingTracker {
+    private var isAwaitingPong = false
+
+    /// Called when a ping is due. Returns true to send one, and false when the last one was never answered.
+    mutating func nextPing() -> Bool {
+        if isAwaitingPong {
+            return false
+        }
+        isAwaitingPong = true
+        return true
+    }
+
+    mutating func pongReceived() {
+        isAwaitingPong = false
+    }
+}
+
 /// The websocket of a login link, on the `URLSession` the app passed to `Authgear.init`.
 /// Its mutable state is guarded by `lock`, and `URLSessionWebSocketTask` is thread-safe.
 final class URLSessionWebSocketConnection: AuthflowLoginLinkConnection, @unchecked Sendable {
@@ -189,8 +215,12 @@ final class URLSessionWebSocketConnection: AuthflowLoginLinkConnection, @uncheck
     private let lock = NSLock()
     private var isClosed = false
     private var pendingOpen: CheckedContinuation<Void, Error>?
+    private var pingTracker = AuthflowPingTracker()
+    private var timeoutTask: Task<Void, Never>?
+    private var pingTask: Task<Void, Never>?
 
-    /// A ping's pong is the first sign that the handshake has completed.
+    /// A ping's pong is the first sign that the handshake has completed. A handshake that takes longer than
+    /// `authflowWebSocketHandshakeTimeout` fails with `URLError(.timedOut)`, and the pings start once it completes.
     func open() async throws {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             lock.lock()
@@ -200,10 +230,67 @@ final class URLSessionWebSocketConnection: AuthflowLoginLinkConnection, @uncheck
                 return
             }
             pendingOpen = continuation
+            timeoutTask = Task { [weak self] in
+                try? await Task.sleep(nanoseconds: authflowWebSocketHandshakeTimeout * 1_000_000_000)
+                guard !Task.isCancelled else { return }
+                self?.handshakeTimedOut()
+            }
             lock.unlock()
             task.sendPing { [weak self] error in
-                self?.resumeOpen(error)
+                self?.opened(error)
             }
+        }
+    }
+
+    private func opened(_ error: Error?) {
+        lock.lock()
+        timeoutTask?.cancel()
+        timeoutTask = nil
+        lock.unlock()
+        resumeOpen(error)
+        if error == nil {
+            startPinging()
+        }
+    }
+
+    private func handshakeTimedOut() {
+        resumeOpen(URLError(.timedOut))
+        task.cancel(with: .goingAway, reason: nil)
+    }
+
+    private func startPinging() {
+        lock.lock()
+        defer { lock.unlock() }
+        if isClosed {
+            return
+        }
+        pingTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: authflowWebSocketPingInterval * 1_000_000_000)
+                guard !Task.isCancelled, let self = self else { return }
+                self.ping()
+            }
+        }
+    }
+
+    /// Sends a ping, or closes the task when the last one was not answered, so `receive()` fails.
+    private func ping() {
+        lock.lock()
+        let shouldSend = pingTracker.nextPing()
+        lock.unlock()
+        guard shouldSend else {
+            task.cancel(with: .goingAway, reason: nil)
+            return
+        }
+        task.sendPing { [weak self] error in
+            guard let self = self else { return }
+            if error != nil {
+                self.task.cancel(with: .goingAway, reason: nil)
+                return
+            }
+            self.lock.lock()
+            self.pingTracker.pongReceived()
+            self.lock.unlock()
         }
     }
 
@@ -234,6 +321,10 @@ final class URLSessionWebSocketConnection: AuthflowLoginLinkConnection, @uncheck
     func close() {
         lock.lock()
         isClosed = true
+        timeoutTask?.cancel()
+        timeoutTask = nil
+        pingTask?.cancel()
+        pingTask = nil
         lock.unlock()
         resumeOpen(URLError(.cancelled))
         task.cancel(with: .goingAway, reason: nil)
