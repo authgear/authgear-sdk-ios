@@ -8,6 +8,10 @@ Entries below start from the `3.0.0` release; see the git tags for the history o
 
 ## Unreleased
 
+### Added
+
+- `authgear.authflow` runs Authentication Flows in the app's own UI, without a browser. `login()`, `signup()`, `signupLogin()`, `reauth()`, `promote()` and `accountRecovery()` start a flow, `AuthflowState.input(_:)` passes the input of each step and returns the next state, and `finishLogin(_:)`, `finishSignup(_:)`, `finishSignupLogin(_:)`, `finishReauth(_:)` and `finishPromote(_:)` sign the user in with the finished state. `accountRecoveryWithLink(_:)` continues a password reset from the link the user received. `AuthflowState.serialize()` and `authflow.restore(_:)` continue a flow after the app is relaunched; the saved string holds the flow's PKCE verifier, so keep it on the device. Each method is `async`, with a completion-handler overload. The client must be a first-party client, and the server must support Pushed Authorization Requests (`/oauth2/par`).
+
 ### Changed
 
 - The minimum Swift tools version is now 5.7 (was 5.5), so building the SDK needs Xcode 14 or later. Apps that still build with Xcode 13 can keep using `4.0.0`.

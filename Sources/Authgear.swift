@@ -357,7 +357,7 @@ public class Authgear {
     }
 
     private let jwkStore = JWKStore()
-    private let workerQueue: DispatchQueue
+    let workerQueue: DispatchQueue
 
     private let accessTokenRefreshLock = NSLock()
     private let accessTokenRefreshQueue: DispatchQueue
@@ -365,15 +365,15 @@ public class Authgear {
     private let app2AppOptions: App2AppOptions
     private let app2app: App2App
 
-    private let dpopProvider: DPoPProvider
+    let dpopProvider: DPoPProvider
 
     public private(set) var sessionState: SessionState = .unknown
 
     public weak var delegate: AuthgearDelegate?
 
     // Set by `configure`. A per-call value takes precedence; it is never merged with these.
-    private var defaultResource: String?
-    private var defaultScopes: [String]?
+    var defaultResource: String?
+    var defaultScopes: [String]?
 
     public init(
         clientId: String,
@@ -1066,6 +1066,26 @@ public class Authgear {
                 }
             } catch {
                 handler(.failure(wrapError(error: error)))
+            }
+        }
+    }
+
+    /// Runs `body` on the worker queue, so async code never blocks a cooperative thread on the SDK's synchronous calls.
+    func onWorkerQueue<T>(_ body: @escaping () throws -> T) async throws -> T {
+        try await withCheckedThrowingContinuation { continuation in
+            workerQueue.async {
+                continuation.resume(with: Result { try body() })
+            }
+        }
+    }
+
+    /// Exchanges the code of a finished Authentication Flow on the worker queue, as the browser methods do.
+    func exchangeFlowCode(_ code: String, verifier: CodeVerifier, isReauth: Bool, handler: @escaping UserInfoCompletionHandler) {
+        workerQueue.async {
+            if isReauth {
+                self.exchangeCodeForReauthentication(code: code, redirectURI: nil, verifier: verifier, handler: handler)
+            } else {
+                self.exchangeCode(code: code, redirectURI: nil, verifier: verifier, handler: handler)
             }
         }
     }
