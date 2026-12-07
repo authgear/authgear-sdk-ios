@@ -10,7 +10,28 @@ Entries below start from the `3.0.0` release; see the git tags for the history o
 
 ### Added
 
-- `authgear.authflow` runs Authentication Flows in the app's own UI, without a browser. `login()`, `signup()`, `signupLogin()`, `reauth()`, `promote()` and `accountRecovery()` start a flow, `AuthflowState.input(_:)` passes the input of each step and returns the next state, and `finishLogin(_:)`, `finishSignup(_:)`, `finishSignupLogin(_:)`, `finishReauth(_:)` and `finishPromote(_:)` sign the user in with the finished state. `accountRecoveryWithLink(_:)` continues a password reset from the link the user received. When a step sends a login link, the state is an `AuthflowLoginLinkState`, whose `waitForApproval()` returns the next state once the link is approved, on this or another device; `inspectLoginLink(_:)` and `approveLoginLink(_:)` approve a link in the app. `AuthflowState.serialize()` and `authflow.restore(_:)` continue a flow after the app is relaunched; the saved string holds the flow's PKCE verifier, so keep it on the device. Each method is `async`, with a completion-handler overload. The client must be a first-party client, and the server must support Pushed Authorization Requests (`/oauth2/par`).
+- Authflow API support, which runs an Authentication Flow in the app's own UI, without a browser. It needs a first-party client, and a server that supports Pushed Authorization Requests (`/oauth2/par`). Including:
+  - `Authgear.authflow`
+  - `Authflow.login()`
+  - `Authflow.signup()`
+  - `Authflow.signupLogin()`
+  - `Authflow.reauth()`
+  - `Authflow.promote()`
+  - `Authflow.accountRecovery()`
+  - `Authflow.accountRecoveryWithLink()`
+  - `Authflow.finishLogin()`
+  - `Authflow.finishSignup()`
+  - `Authflow.finishSignupLogin()`
+  - `Authflow.finishReauth()`
+  - `Authflow.finishPromote()`
+  - `Authflow.restore()`
+  - `Authflow.inspectLoginLink()`
+  - `Authflow.approveLoginLink()`
+  - `AuthflowState.input()`
+  - `AuthflowState.batchInput()`
+  - `AuthflowState.refresh()`
+  - `AuthflowState.serialize()`
+  - `AuthflowLoginLinkState.waitForApproval()`
 
 ### Changed
 
