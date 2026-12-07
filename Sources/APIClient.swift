@@ -279,6 +279,14 @@ protocol AuthAPIClient: AnyObject {
         state: String,
         handler: @escaping (Result<Void, Error>) -> Void
     )
+    func requestPushedAuthorization(body: [String: String]) async throws -> PushedAuthorizationResponse
+    /// POSTs a JSON body to an Authentication Flow API path, and returns the response body.
+    func requestAuthflow(path: String, body: Data) async throws -> Data
+}
+
+struct PushedAuthorizationResponse: Decodable {
+    let requestUri: String
+    let expiresIn: Int
 }
 
 extension AuthAPIClient {
@@ -594,6 +602,25 @@ class DefaultAuthAPIClient: AuthAPIClient {
         keyDecodingStrategy: JSONDecoder.KeyDecodingStrategy = .convertFromSnakeCase,
         handler: @escaping (Result<T, Error>) -> Void
     ) {
+        fetchData(request: request) { result in
+            handler(result.flatMap { data -> Result<T, Error> in
+                do {
+                    let decorder = JSONDecoder()
+                    decorder.keyDecodingStrategy = keyDecodingStrategy
+                    let response = try decorder.decode(T.self, from: data)
+                    return .success(response)
+                } catch {
+                    return .failure(wrapError(error: error))
+                }
+            })
+        }
+    }
+
+    /// Sends the request with a DPoP proof, and returns the body of a 2xx response without decoding it.
+    func fetchData(
+        request: URLRequest,
+        handler: @escaping (Result<Data, Error>) -> Void
+    ) {
         var r = request
         do {
             if let dpopProof = try self.dpopProvider.generateDPoPProof(
@@ -607,16 +634,56 @@ class DefaultAuthAPIClient: AuthAPIClient {
             return
         }
         authgearFetch(urlSession: self.urlSession, request: r) { result in
-            handler(result.flatMap { (data, _) -> Result<T, Error> in
-                do {
-                    let decorder = JSONDecoder()
-                    decorder.keyDecodingStrategy = keyDecodingStrategy
-                    let response = try decorder.decode(T.self, from: data!)
-                    return .success(response)
-                } catch {
-                    return .failure(wrapError(error: error))
+            handler(result.map { data, _ in data ?? Data() })
+        }
+    }
+
+    func requestPushedAuthorization(body: [String: String]) async throws -> PushedAuthorizationResponse {
+        // Not in the discovery document.
+        let url = try await makeAuthgearURL(path: "/oauth2/par")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "content-type")
+        request.httpBody = body.encodeAsFormBody()
+        // A flow keeps no cookie, so that nothing is remembered on the device between flows.
+        request.httpShouldHandleCookies = false
+        return try await withCheckedThrowingContinuation { continuation in
+            onRequestQueue {
+                self.fetch(request: request) { (result: Result<PushedAuthorizationResponse, Error>) in
+                    continuation.resume(with: result)
                 }
-            })
+            }
+        }
+    }
+
+    func requestAuthflow(path: String, body: Data) async throws -> Data {
+        let url = try await makeAuthgearURL(path: path)
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "content-type")
+        request.httpBody = body
+        request.httpShouldHandleCookies = false
+        return try await withCheckedThrowingContinuation { continuation in
+            onRequestQueue {
+                self.fetchData(request: request) { result in
+                    continuation.resume(with: result)
+                }
+            }
+        }
+    }
+
+    /// Starts a request off the caller's thread: fetch makes the DPoP proof with the keychain, which blocks.
+    private func onRequestQueue(_ body: @escaping () -> Void) {
+        DispatchQueue.global(qos: .userInitiated).async(execute: body)
+    }
+
+    private func makeAuthgearURL(path: String) async throws -> URL {
+        try await withCheckedThrowingContinuation { continuation in
+            onRequestQueue {
+                self.makeAuthgearURL(path: path) { result in
+                    continuation.resume(with: result)
+                }
+            }
         }
     }
 
