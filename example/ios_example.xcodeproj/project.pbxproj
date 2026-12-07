@@ -25,6 +25,7 @@
 		AF1E00072F2A000100A1B2C3 /* NativeAuthPhoneOTPFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1E00062F2A000100A1B2C3 /* NativeAuthPhoneOTPFlow.swift */; };
 		AF1E00092F2A000100A1B2C3 /* NativeAuthResetPasswordFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1E00082F2A000100A1B2C3 /* NativeAuthResetPasswordFlow.swift */; };
 		AF1E000B2F2A000100A1B2C3 /* NativeAuthPromoteFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1E000A2F2A000100A1B2C3 /* NativeAuthPromoteFlow.swift */; };
+		AF1E000F2F2A000100A1B2C3 /* NativeAuthEmailLinkFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1E000E2F2A000100A1B2C3 /* NativeAuthEmailLinkFlow.swift */; };
 		AF1E000D2F2A000100A1B2C3 /* NativeAuthReauthFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1E000C2F2A000100A1B2C3 /* NativeAuthReauthFlow.swift */; };
 /* End PBXBuildFile section */
 
@@ -80,6 +81,7 @@
 		AF1E00062F2A000100A1B2C3 /* NativeAuthPhoneOTPFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthPhoneOTPFlow.swift; sourceTree = "<group>"; };
 		AF1E00082F2A000100A1B2C3 /* NativeAuthResetPasswordFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthResetPasswordFlow.swift; sourceTree = "<group>"; };
 		AF1E000A2F2A000100A1B2C3 /* NativeAuthPromoteFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthPromoteFlow.swift; sourceTree = "<group>"; };
+		AF1E000E2F2A000100A1B2C3 /* NativeAuthEmailLinkFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthEmailLinkFlow.swift; sourceTree = "<group>"; };
 		AF1E000C2F2A000100A1B2C3 /* NativeAuthReauthFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthReauthFlow.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -131,6 +133,7 @@
 				AF1E00062F2A000100A1B2C3 /* NativeAuthPhoneOTPFlow.swift */,
 				AF1E00082F2A000100A1B2C3 /* NativeAuthResetPasswordFlow.swift */,
 				AF1E000A2F2A000100A1B2C3 /* NativeAuthPromoteFlow.swift */,
+				AF1E000E2F2A000100A1B2C3 /* NativeAuthEmailLinkFlow.swift */,
 				AF1E000C2F2A000100A1B2C3 /* NativeAuthReauthFlow.swift */,
 				7A0B544425554CB300718C05 /* App.swift */,
 				7A60D1042559571C00357B6D /* KeyboardAvoidingView.swift */,
@@ -287,6 +290,7 @@
 				AF1E00072F2A000100A1B2C3 /* NativeAuthPhoneOTPFlow.swift in Sources */,
 				AF1E00092F2A000100A1B2C3 /* NativeAuthResetPasswordFlow.swift in Sources */,
 				AF1E000B2F2A000100A1B2C3 /* NativeAuthPromoteFlow.swift in Sources */,
+				AF1E000F2F2A000100A1B2C3 /* NativeAuthEmailLinkFlow.swift in Sources */,
 				AF1E000D2F2A000100A1B2C3 /* NativeAuthReauthFlow.swift in Sources */,
 				77E1D5EC2836353900C2D78B /* ColorScheme.swift in Sources */,
 				7A0B543F255512F800718C05 /* SceneDelegate.swift in Sources */,

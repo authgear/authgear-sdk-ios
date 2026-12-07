@@ -34,12 +34,18 @@ final class NativeAuthModel: ObservableObject {
             defer { isRunning = false }
             do {
                 try await operation()
-            } catch AuthgearError.cancel {
-                // The user cancelled; nothing to show.
             } catch {
-                errorMessage = Self.describe(error)
+                show(error)
             }
         }
+    }
+
+    /// Shows the error in an alert, unless the user cancelled.
+    func show(_ error: Error) {
+        if case AuthgearError.cancel = error {
+            return
+        }
+        errorMessage = Self.describe(error)
     }
 
     private static func describe(_ error: Error) -> String {
