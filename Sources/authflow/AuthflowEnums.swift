@@ -7,7 +7,7 @@ import Foundation
 /// The type of an Authentication Flow.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowType: Equatable, Decodable {
+public enum AuthflowType: Equatable, Codable {
     case signup
     case promote
     case login
@@ -43,12 +43,18 @@ public enum AuthflowType: Equatable, Decodable {
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
     }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 /// The type of the current step of a flow, `action.type`.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowActionType: Equatable, Decodable {
+public enum AuthflowActionType: Equatable, Codable {
     case finished
     case identify
     case authenticate
@@ -111,12 +117,18 @@ public enum AuthflowActionType: Equatable, Decodable {
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
     }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 /// An identification method, as in `action.identification` and the identification options.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowIdentification: Equatable, Decodable {
+public enum AuthflowIdentification: Equatable, Codable {
     case email
     case phone
     case username
@@ -158,12 +170,18 @@ public enum AuthflowIdentification: Equatable, Decodable {
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
     }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 /// An authentication method, as in `action.authentication` and the authentication options.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowAuthentication: Equatable, Decodable {
+public enum AuthflowAuthentication: Equatable, Codable {
     case primaryPassword
     case primaryPasskey
     case primaryOOBOTPEmail
@@ -211,12 +229,18 @@ public enum AuthflowAuthentication: Equatable, Decodable {
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
     }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 /// Whether a one-time password is a code the user enters, or a link the user opens.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowOTPForm: Equatable, Decodable {
+public enum AuthflowOTPForm: Equatable, Codable {
     case code
     case link
     case unknown(String)
@@ -240,12 +264,18 @@ public enum AuthflowOTPForm: Equatable, Decodable {
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
     }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 /// The channel a one-time password is sent through.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowOOBChannel: Equatable, Decodable {
+public enum AuthflowOOBChannel: Equatable, Codable {
     case sms
     case email
     case whatsapp
@@ -272,12 +302,18 @@ public enum AuthflowOOBChannel: Equatable, Decodable {
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
     }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 /// Whether a one-time password message has been delivered.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowDeliveryStatus: Equatable, Decodable {
+public enum AuthflowDeliveryStatus: Equatable, Codable {
     case sending
     case failed
     case sent
@@ -304,12 +340,18 @@ public enum AuthflowDeliveryStatus: Equatable, Decodable {
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
     }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 /// Whether an OAuth provider can be used.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowOAuthProviderStatus: Equatable, Decodable {
+public enum AuthflowOAuthProviderStatus: Equatable, Codable {
     case active
     case missingCredentials
     case usingDemoCredentials
@@ -336,12 +378,18 @@ public enum AuthflowOAuthProviderStatus: Equatable, Decodable {
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
     }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 /// The bot protection provider of an option.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowBotProtectionProviderType: Equatable, Decodable {
+public enum AuthflowBotProtectionProviderType: Equatable, Codable {
     case cloudflare
     case recaptchav2
     case unknown(String)
@@ -365,12 +413,18 @@ public enum AuthflowBotProtectionProviderType: Equatable, Decodable {
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
     }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 /// What account linking does with an identity that already exists.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowAccountLinkingAction: Equatable, Decodable {
+public enum AuthflowAccountLinkingAction: Equatable, Codable {
     case loginAndLink
     case unknown(String)
 
@@ -391,12 +445,18 @@ public enum AuthflowAccountLinkingAction: Equatable, Decodable {
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
     }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 /// Why the user must change their password.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowForceChangePasswordReason: Equatable, Decodable {
+public enum AuthflowForceChangePasswordReason: Equatable, Codable {
     case policy
     case expiry
     case unknown(String)
@@ -420,12 +480,18 @@ public enum AuthflowForceChangePasswordReason: Equatable, Decodable {
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
     }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 /// The type of a field of a form.
 ///
 /// Open: a later SDK may add cases in a minor release. Keep a `default` branch when switching over it.
-public enum AuthflowFormFieldType: Equatable, Decodable {
+public enum AuthflowFormFieldType: Equatable, Codable {
     case string
     case integer
     case number
@@ -478,5 +544,11 @@ public enum AuthflowFormFieldType: Equatable, Decodable {
 
     public init(from decoder: Decoder) throws {
         try self.init(rawValue: decoder.singleValueContainer().decode(String.self))
+    }
+
+    /// Encodes `rawValue`, so the value can be passed in an `AuthflowInput`.
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
     }
 }

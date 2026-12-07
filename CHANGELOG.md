@@ -8,6 +8,10 @@ Entries below start from the `3.0.0` release; see the git tags for the history o
 
 ## Unreleased
 
+### Changed
+
+- The minimum Swift tools version is now 5.7 (was 5.5), so building the SDK needs Xcode 14 or later. Apps that still build with Xcode 13 can keep using `4.0.0`.
+
 ### Fixed
 
 - `WKWebViewUIImplementation` starts the web view below the navigation bar, so the page no longer scrolls behind the Back and Close buttons. The area behind the transparent bar uses `navigationBarBackgroundColor`, or the system background colour when it isn't set, so it follows dark mode.
