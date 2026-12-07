@@ -60,6 +60,10 @@
 		AF1D00182F2A000100A1B2C3 /* AuthflowRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00172F2A000100A1B2C3 /* AuthflowRequests.swift */; };
 		AF1D001A2F2A000100A1B2C3 /* AuthflowLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00192F2A000100A1B2C3 /* AuthflowLink.swift */; };
 		AF1D001C2F2A000100A1B2C3 /* AuthflowRequestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D001B2F2A000100A1B2C3 /* AuthflowRequestTests.swift */; };
+		AF1D001E2F2A000100A1B2C3 /* Authflow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D001D2F2A000100A1B2C3 /* Authflow.swift */; };
+		AF1D00202F2A000100A1B2C3 /* AuthflowState+Run.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D001F2F2A000100A1B2C3 /* AuthflowState+Run.swift */; };
+		AF1D00222F2A000100A1B2C3 /* AuthflowAsync.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00212F2A000100A1B2C3 /* AuthflowAsync.swift */; };
+		AF1D00242F2A000100A1B2C3 /* AuthflowSerializationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00232F2A000100A1B2C3 /* AuthflowSerializationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -137,6 +141,10 @@
 		AF1D00172F2A000100A1B2C3 /* AuthflowRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowRequests.swift; sourceTree = "<group>"; };
 		AF1D00192F2A000100A1B2C3 /* AuthflowLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowLink.swift; sourceTree = "<group>"; };
 		AF1D001B2F2A000100A1B2C3 /* AuthflowRequestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowRequestTests.swift; sourceTree = "<group>"; };
+		AF1D001D2F2A000100A1B2C3 /* Authflow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Authflow.swift; sourceTree = "<group>"; };
+		AF1D001F2F2A000100A1B2C3 /* AuthflowState+Run.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AuthflowState+Run.swift"; sourceTree = "<group>"; };
+		AF1D00212F2A000100A1B2C3 /* AuthflowAsync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowAsync.swift; sourceTree = "<group>"; };
+		AF1D00232F2A000100A1B2C3 /* AuthflowSerializationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowSerializationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -198,6 +206,7 @@
 				AF1D00132F2A000100A1B2C3 /* AuthflowInputTests.swift */,
 				AF1D00152F2A000100A1B2C3 /* TokenRequestBodyTests.swift */,
 				AF1D001B2F2A000100A1B2C3 /* AuthflowRequestTests.swift */,
+				AF1D00232F2A000100A1B2C3 /* AuthflowSerializationTests.swift */,
 			);
 			name = AuthgearTests;
 			path = Tests/AuthgearTests;
@@ -282,6 +291,9 @@
 				AF1D00112F2A000100A1B2C3 /* AuthflowInput.swift */,
 				AF1D00172F2A000100A1B2C3 /* AuthflowRequests.swift */,
 				AF1D00192F2A000100A1B2C3 /* AuthflowLink.swift */,
+				AF1D001D2F2A000100A1B2C3 /* Authflow.swift */,
+				AF1D001F2F2A000100A1B2C3 /* AuthflowState+Run.swift */,
+				AF1D00212F2A000100A1B2C3 /* AuthflowAsync.swift */,
 			);
 			path = authflow;
 			sourceTree = "<group>";
@@ -413,6 +425,9 @@
 				AF1D00122F2A000100A1B2C3 /* AuthflowInput.swift in Sources */,
 				AF1D00182F2A000100A1B2C3 /* AuthflowRequests.swift in Sources */,
 				AF1D001A2F2A000100A1B2C3 /* AuthflowLink.swift in Sources */,
+				AF1D001E2F2A000100A1B2C3 /* Authflow.swift in Sources */,
+				AF1D00202F2A000100A1B2C3 /* AuthflowState+Run.swift in Sources */,
+				AF1D00222F2A000100A1B2C3 /* AuthflowAsync.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -429,6 +444,7 @@
 				AF1D00142F2A000100A1B2C3 /* AuthflowInputTests.swift in Sources */,
 				AF1D00162F2A000100A1B2C3 /* TokenRequestBodyTests.swift in Sources */,
 				AF1D001C2F2A000100A1B2C3 /* AuthflowRequestTests.swift in Sources */,
+				AF1D00242F2A000100A1B2C3 /* AuthflowSerializationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
