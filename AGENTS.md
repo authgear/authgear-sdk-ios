@@ -67,7 +67,7 @@ Integration code is whatever builds or reads what crosses a boundary: the author
 - **New files** go in `Sources/` or `Tests/` (picked up by SPM) **and** in the matching target of `Authgear.xcodeproj`, which `make test` and `make xcframework` build. A file missing from the project compiles with SPM but its tests never run.
 - **Example app.** Keep `example/` compiling when the public API changes, and expose new features in it.
 - **Parity with sibling SDKs.** Features land across the Authgear SDKs (Android, JS, Flutter) under the same ticket. When changing a cross-SDK feature or wire format (query parameters, bridge messages), match the server's spec (`docs/specs/` in authgear-server) and say in the PR whether the other SDKs need the same change.
-- **CHANGELOG.** A change an app can notice adds an entry under `## Unreleased` in `CHANGELOG.md`, in the same commit as the change. Use the `write-changelog` skill for when an entry is needed, what counts as breaking, and how to word it. CI, dependency-audit and example-only changes do not need one.
+- **CHANGELOG.** A change an app can notice adds an entry under `## Unreleased` in `CHANGELOG.md`, in the same commit as the change. Use the `write-changelog` skill for when an entry is needed, what counts as breaking, and how to word it. A new API made of many methods is one entry with a nested list of its public methods, and a new dependency is listed by name and version only. CI, dependency-audit and example-only changes do not need one.
 
 ## Skills
 

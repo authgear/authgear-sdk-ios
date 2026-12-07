@@ -30,6 +30,8 @@ Write for someone reading the file once, quickly, right before upgrading.
 - Leave out how the work was done or verified, internal type names, and commit or PR history. No Linear refs: readers cannot open them.
 - A removal or raised requirement: say what to use instead, and which last version still works for apps that cannot move ("Apps that still support iOS 11 to 14 can keep using `3.1.0`").
 - A security-relevant option: say what it lets in and how to use it safely ("list only origins you control").
+- A new API made of many methods, such as a new feature with its own entry point: one bullet that names the feature, then a nested list of its public methods and types, one per line, as `Type.method()`. Do not describe each one; the API reference does. Say only what an app must know before it can use them, such as a server version it needs.
+- A new dependency an app inherits: list it by name and version, without saying what the SDK uses it for.
 - One bullet per line: never hard-wrap. Keep each bullet to a few sentences.
 
 ### What counts as breaking
