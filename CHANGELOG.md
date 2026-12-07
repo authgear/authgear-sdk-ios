@@ -8,6 +8,10 @@ Entries below start from the `3.0.0` release; see the git tags for the history o
 
 ## Unreleased
 
+### Changed
+
+- The minimum Swift tools version is now 5.7 (was 5.5), so building the SDK needs Xcode 14 or later. Apps that still build with Xcode 13 can keep using `4.0.0`.
+
 ### Fixed
 
 - A `+` or `;` in a value sent in the authorization URL, such as `xState`, reached the server changed: `+` became a space, and a parameter with `;` was dropped. These values are now sent as given.
