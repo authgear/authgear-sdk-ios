@@ -57,6 +57,31 @@ final class AuthflowLoginLinkTests: XCTestCase {
 
     // MARK: - Approval
 
+    func testTheFirstPingIsSent() {
+        var tracker = AuthflowPingTracker()
+        XCTAssertTrue(tracker.nextPing())
+    }
+
+    func testAnAnsweredPingIsFollowedByAnother() {
+        var tracker = AuthflowPingTracker()
+        XCTAssertTrue(tracker.nextPing())
+        tracker.pongReceived()
+        XCTAssertTrue(tracker.nextPing())
+        tracker.pongReceived()
+        XCTAssertTrue(tracker.nextPing())
+    }
+
+    func testAPingThatIsNotAnsweredByTheNextOneMeansTheConnectionIsDead() {
+        var tracker = AuthflowPingTracker()
+        XCTAssertTrue(tracker.nextPing())
+        XCTAssertFalse(tracker.nextPing())
+    }
+
+    func testThePingsRunEveryTenSecondsAndTheHandshakeIsBounded() {
+        XCTAssertEqual(authflowWebSocketPingInterval, 10)
+        XCTAssertEqual(authflowWebSocketHandshakeTimeout, 10)
+    }
+
     func testTheDecodedStateIsWaitedOnThroughItsWebsocketURL() async throws {
         let script = try Script(states: [.success(loginLinkState(canCheck: true))])
         _ = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
