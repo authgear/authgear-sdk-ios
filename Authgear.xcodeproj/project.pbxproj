@@ -46,6 +46,14 @@
 		C7E5A0032F2A000100A1B2C3 /* FormBodyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E5A0022F2A000100A1B2C3 /* FormBodyTests.swift */; };
 		C7E5A0052F2A000100A1B2C3 /* RefreshAccessTokenIfNeededTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E5A0042F2A000100A1B2C3 /* RefreshAccessTokenIfNeededTests.swift */; };
 		OBJ_44 /* Authgear.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = "Authgear::Authgear::Product" /* Authgear.framework */; };
+		AF1D00022F2A000100A1B2C3 /* AuthflowEnums.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00012F2A000100A1B2C3 /* AuthflowEnums.swift */; };
+		AF1D00042F2A000100A1B2C3 /* AuthflowState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00032F2A000100A1B2C3 /* AuthflowState.swift */; };
+		AF1D00062F2A000100A1B2C3 /* AuthflowAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00052F2A000100A1B2C3 /* AuthflowAction.swift */; };
+		AF1D00082F2A000100A1B2C3 /* AuthflowData.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00072F2A000100A1B2C3 /* AuthflowData.swift */; };
+		AF1D000A2F2A000100A1B2C3 /* AuthflowError.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00092F2A000100A1B2C3 /* AuthflowError.swift */; };
+		AF1D000C2F2A000100A1B2C3 /* AuthflowStateContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D000B2F2A000100A1B2C3 /* AuthflowStateContext.swift */; };
+		AF1D000E2F2A000100A1B2C3 /* AuthflowResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D000D2F2A000100A1B2C3 /* AuthflowResponse.swift */; };
+		AF1D00102F2A000100A1B2C3 /* AuthflowDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D000F2F2A000100A1B2C3 /* AuthflowDecodingTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -109,6 +117,14 @@
 		C7E5A0042F2A000100A1B2C3 /* RefreshAccessTokenIfNeededTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshAccessTokenIfNeededTests.swift; sourceTree = "<group>"; };
 		OBJ_17 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		OBJ_6 /* Package.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; path = Package.swift; sourceTree = "<group>"; };
+		AF1D00012F2A000100A1B2C3 /* AuthflowEnums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowEnums.swift; sourceTree = "<group>"; };
+		AF1D00032F2A000100A1B2C3 /* AuthflowState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowState.swift; sourceTree = "<group>"; };
+		AF1D00052F2A000100A1B2C3 /* AuthflowAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowAction.swift; sourceTree = "<group>"; };
+		AF1D00072F2A000100A1B2C3 /* AuthflowData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowData.swift; sourceTree = "<group>"; };
+		AF1D00092F2A000100A1B2C3 /* AuthflowError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowError.swift; sourceTree = "<group>"; };
+		AF1D000B2F2A000100A1B2C3 /* AuthflowStateContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowStateContext.swift; sourceTree = "<group>"; };
+		AF1D000D2F2A000100A1B2C3 /* AuthflowResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowResponse.swift; sourceTree = "<group>"; };
+		AF1D000F2F2A000100A1B2C3 /* AuthflowDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowDecodingTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -166,6 +182,7 @@
 				C7E5A0022F2A000100A1B2C3 /* FormBodyTests.swift */,
 				C7E5A0042F2A000100A1B2C3 /* RefreshAccessTokenIfNeededTests.swift */,
 				OBJ_12 /* XCTestManifests.swift */,
+				AF1D000F2F2A000100A1B2C3 /* AuthflowDecodingTests.swift */,
 			);
 			name = AuthgearTests;
 			path = Tests/AuthgearTests;
@@ -224,6 +241,7 @@
 				A6FCB0A42AF37E4300DAC260 /* URL+origin.swift */,
 				A68DAD1F29AF686000487DAF /* UILocales.swift */,
 				A679BEEF2ECDB68400394CC9 /* Authenticator.swift */,
+				AF1D00002F2A000100A1B2C3 /* authflow */,
 			);
 			path = Sources;
 			sourceTree = SOURCE_ROOT;
@@ -235,6 +253,20 @@
 			);
 			name = Tests;
 			sourceTree = SOURCE_ROOT;
+		};
+		AF1D00002F2A000100A1B2C3 /* authflow */ = {
+			isa = PBXGroup;
+			children = (
+				AF1D00012F2A000100A1B2C3 /* AuthflowEnums.swift */,
+				AF1D00032F2A000100A1B2C3 /* AuthflowState.swift */,
+				AF1D00052F2A000100A1B2C3 /* AuthflowAction.swift */,
+				AF1D00072F2A000100A1B2C3 /* AuthflowData.swift */,
+				AF1D00092F2A000100A1B2C3 /* AuthflowError.swift */,
+				AF1D000B2F2A000100A1B2C3 /* AuthflowStateContext.swift */,
+				AF1D000D2F2A000100A1B2C3 /* AuthflowResponse.swift */,
+			);
+			path = authflow;
+			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
@@ -353,6 +385,13 @@
 				F83D84B024F860AA00B4393C /* UIImplementation.swift in Sources */,
 				A6E210C12C44FFE800D00D6E /* DPoPProvider.swift in Sources */,
 				F83D84A824F64D0E00B4393C /* Authgear.swift in Sources */,
+				AF1D00022F2A000100A1B2C3 /* AuthflowEnums.swift in Sources */,
+				AF1D00042F2A000100A1B2C3 /* AuthflowState.swift in Sources */,
+				AF1D00062F2A000100A1B2C3 /* AuthflowAction.swift in Sources */,
+				AF1D00082F2A000100A1B2C3 /* AuthflowData.swift in Sources */,
+				AF1D000A2F2A000100A1B2C3 /* AuthflowError.swift in Sources */,
+				AF1D000C2F2A000100A1B2C3 /* AuthflowStateContext.swift in Sources */,
+				AF1D000E2F2A000100A1B2C3 /* AuthflowResponse.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -365,6 +404,7 @@
 				C7E5A0032F2A000100A1B2C3 /* FormBodyTests.swift in Sources */,
 				C7E5A0052F2A000100A1B2C3 /* RefreshAccessTokenIfNeededTests.swift in Sources */,
 				OBJ_42 /* XCTestManifests.swift in Sources */,
+				AF1D00102F2A000100A1B2C3 /* AuthflowDecodingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
