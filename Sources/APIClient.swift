@@ -423,6 +423,110 @@ extension AuthAPIClient {
     }
 }
 
+/// The form body of a token request, as the server reads it. A nil parameter is not sent.
+func buildOIDCTokenRequestBody(
+    grantType: GrantType,
+    clientId: String,
+    deviceInfo: DeviceInfoRoot?,
+    redirectURI: String?,
+    code: String?,
+    codeVerifier: String?,
+    codeChallenge: String?,
+    codeChallengeMethod: String?,
+    refreshToken: String?,
+    jwt: String?,
+    xApp2AppDeviceKeyJwt: String?,
+    scope: [String]?,
+    requestedTokenType: RequestedTokenType?,
+    subjectTokenType: SubjectTokenType?,
+    subjectToken: String?,
+    actorTokenType: ActorTokenType?,
+    actorToken: String?,
+    audience: String?,
+    deviceSecret: String?,
+    resource: String?
+) -> [String: String] {
+    var queryParams = [String: String]()
+    queryParams["client_id"] = clientId
+    queryParams["grant_type"] = grantType.rawValue
+
+    if let deviceInfo = deviceInfo {
+        let deviceInfoJSON = try! JSONEncoder().encode(deviceInfo)
+        let xDeviceInfo = deviceInfoJSON.base64urlEncodedString()
+        queryParams["x_device_info"] = xDeviceInfo
+    }
+
+    if let code = code {
+        queryParams["code"] = code
+    }
+
+    if let redirectURI = redirectURI {
+        queryParams["redirect_uri"] = redirectURI
+    }
+
+    if let codeVerifier = codeVerifier {
+        queryParams["code_verifier"] = codeVerifier
+    }
+
+    if let codeChallenge = codeChallenge {
+        queryParams["code_challenge"] = codeChallenge
+    }
+
+    if let codeChallengeMethod = codeChallengeMethod {
+        queryParams["code_challenge_method"] = codeChallengeMethod
+    }
+
+    if let refreshToken = refreshToken {
+        queryParams["refresh_token"] = refreshToken
+    }
+
+    if let jwt = jwt {
+        queryParams["jwt"] = jwt
+    }
+
+    if let xApp2AppDeviceKeyJwt = xApp2AppDeviceKeyJwt {
+        queryParams["x_app2app_device_key_jwt"] = xApp2AppDeviceKeyJwt
+    }
+
+    if let scope = scope {
+        queryParams["scope"] = scope.joined(separator: " ")
+    }
+
+    if let requestedTokenType = requestedTokenType {
+        queryParams["requested_token_type"] = requestedTokenType.rawValue
+    }
+
+    if let subjectToken = subjectToken {
+        queryParams["subject_token"] = subjectToken
+    }
+
+    if let subjectTokenType = subjectTokenType {
+        queryParams["subject_token_type"] = subjectTokenType.rawValue
+    }
+
+    if let actorToken = actorToken {
+        queryParams["actor_token"] = actorToken
+    }
+
+    if let actorTokenType = actorTokenType {
+        queryParams["actor_token_type"] = actorTokenType.rawValue
+    }
+
+    if let audience = audience {
+        queryParams["audience"] = audience
+    }
+
+    if let deviceSecret = deviceSecret {
+        queryParams["device_secret"] = deviceSecret
+    }
+
+    if let resource = resource {
+        queryParams["resource"] = resource
+    }
+
+    return queryParams
+}
+
 func authgearFetch(
     urlSession: URLSession,
     request: URLRequest,
@@ -558,85 +662,28 @@ class DefaultAuthAPIClient: AuthAPIClient {
         fetchOIDCConfiguration { [weak self] result in
             switch result {
             case let .success(config):
-                var queryParams = [String: String]()
-                queryParams["client_id"] = clientId
-                queryParams["grant_type"] = grantType.rawValue
-
-                if let deviceInfo = deviceInfo {
-                    let deviceInfoJSON = try! JSONEncoder().encode(deviceInfo)
-                    let xDeviceInfo = deviceInfoJSON.base64urlEncodedString()
-                    queryParams["x_device_info"] = xDeviceInfo
-                }
-
-                if let code = code {
-                    queryParams["code"] = code
-                }
-
-                if let redirectURI = redirectURI {
-                    queryParams["redirect_uri"] = redirectURI
-                }
-
-                if let codeVerifier = codeVerifier {
-                    queryParams["code_verifier"] = codeVerifier
-                }
-
-                if let codeChallenge = codeChallenge {
-                    queryParams["code_challenge"] = codeChallenge
-                }
-
-                if let codeChallengeMethod = codeChallengeMethod {
-                    queryParams["code_challenge_method"] = codeChallengeMethod
-                }
-
-                if let refreshToken = refreshToken {
-                    queryParams["refresh_token"] = refreshToken
-                }
-
-                if let jwt = jwt {
-                    queryParams["jwt"] = jwt
-                }
-
-                if let xApp2AppDeviceKeyJwt = xApp2AppDeviceKeyJwt {
-                    queryParams["x_app2app_device_key_jwt"] = xApp2AppDeviceKeyJwt
-                }
-
-                if let scope = scope {
-                    queryParams["scope"] = scope.joined(separator: " ")
-                }
-
-                if let requestedTokenType = requestedTokenType {
-                    queryParams["requested_token_type"] = requestedTokenType.rawValue
-                }
-
-                if let subjectToken = subjectToken {
-                    queryParams["subject_token"] = subjectToken
-                }
-
-                if let subjectTokenType = subjectTokenType {
-                    queryParams["subject_token_type"] = subjectTokenType.rawValue
-                }
-
-                if let actorToken = actorToken {
-                    queryParams["actor_token"] = actorToken
-                }
-
-                if let actorTokenType = actorTokenType {
-                    queryParams["actor_token_type"] = actorTokenType.rawValue
-                }
-
-                if let audience = audience {
-                    queryParams["audience"] = audience
-                }
-
-                if let deviceSecret = deviceSecret {
-                    queryParams["device_secret"] = deviceSecret
-                }
-
-                if let resource = resource {
-                    queryParams["resource"] = resource
-                }
-
-                let body = queryParams.encodeAsFormBody()
+                let body = buildOIDCTokenRequestBody(
+                    grantType: grantType,
+                    clientId: clientId,
+                    deviceInfo: deviceInfo,
+                    redirectURI: redirectURI,
+                    code: code,
+                    codeVerifier: codeVerifier,
+                    codeChallenge: codeChallenge,
+                    codeChallengeMethod: codeChallengeMethod,
+                    refreshToken: refreshToken,
+                    jwt: jwt,
+                    xApp2AppDeviceKeyJwt: xApp2AppDeviceKeyJwt,
+                    scope: scope,
+                    requestedTokenType: requestedTokenType,
+                    subjectTokenType: subjectTokenType,
+                    subjectToken: subjectToken,
+                    actorTokenType: actorTokenType,
+                    actorToken: actorToken,
+                    audience: audience,
+                    deviceSecret: deviceSecret,
+                    resource: resource
+                ).encodeAsFormBody()
 
                 var urlRequest = URLRequest(url: config.tokenEndpoint)
                 if let accessToken = accessToken {
