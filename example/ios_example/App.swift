@@ -58,6 +58,7 @@ class App: ObservableObject {
     @Published var preAuthenticatedURLClientID: String = ""
     @Published var preAuthenticatedURLRedirectURI: String = ""
     @Published var oauthProviderAlias: String? = nil
+    @Published var isNativeAuthPresented = false
 
     private var mPendingApp2AppRequest: App2AppAuthenticateRequest?
     var pendingApp2AppRequest: App2AppAuthenticateRequest? {
@@ -147,6 +148,21 @@ class App: ObservableObject {
             user = userInfo
         case let .failure(error):
             self.setError(error)
+        }
+    }
+
+    /// Closes the Authenticate Natively screen after a flow that signed the user in.
+    func finishNativeAuth(_ result: Result<UserInfo, Error>) {
+        isNativeAuthPresented = false
+        handleAuthorizeResult(result)
+    }
+
+    /// Closes the Authenticate Natively screen, then shows `message`.
+    func finishNativeAuth(message: String) {
+        isNativeAuthPresented = false
+        // An alert cannot be presented while the sheet is being dismissed.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+            self.successAlertMessage = message
         }
     }
 
