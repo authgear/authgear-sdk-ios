@@ -57,6 +57,10 @@ struct NativeAuthView: View {
                     link("Signup") { NativeAuthPhoneOTPFlow(mode: .signup) }
                         .disabled(loggedIn)
                 }
+                Section(header: Text("Email link")) {
+                    link("Login") { NativeAuthEmailLinkFlow() }
+                        .disabled(loggedIn)
+                }
                 Section(header: Text("Forgot password")) {
                     link("Reset with an email link") { NativeAuthResetPasswordFlow(mode: .link) }
                     link("Reset with an email code") { NativeAuthResetPasswordFlow(mode: .code) }
