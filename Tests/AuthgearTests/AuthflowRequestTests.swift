@@ -192,6 +192,12 @@ final class AuthflowRequestTests: XCTestCase {
         XCTAssertEqual(AuthflowPath.create, "/api/v1/authentication_flows")
         XCTAssertEqual(AuthflowPath.input, "/api/v1/authentication_flows/states/input")
         XCTAssertEqual(AuthflowPath.retrieve, "/api/v1/authentication_flows/states")
+        XCTAssertEqual(AuthflowPath.loginLinkInspect, "/api/v1/login_link/inspect")
+        XCTAssertEqual(AuthflowPath.loginLinkApprove, "/api/v1/login_link/approve")
+    }
+
+    func testLoginLinkCode() throws {
+        XCTAssertEqual(try json(LoginLinkCodeRequest(code: "M6CGA4WV6M9XTXNWFYFHRQDWF6VFR7K4")), ["code": "M6CGA4WV6M9XTXNWFYFHRQDWF6VFR7K4"] as NSDictionary)
     }
 
     // MARK: - Links

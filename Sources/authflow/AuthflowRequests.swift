@@ -122,8 +122,15 @@ struct AuthflowStateTokenRequest: Encodable {
     }
 }
 
+/// The body of the requests that inspect and approve a login link.
+struct LoginLinkCodeRequest: Encodable {
+    let code: String
+}
+
 enum AuthflowPath {
     static let create = "/api/v1/authentication_flows"
     static let input = "/api/v1/authentication_flows/states/input"
     static let retrieve = "/api/v1/authentication_flows/states"
+    static let loginLinkInspect = "/api/v1/login_link/inspect"
+    static let loginLinkApprove = "/api/v1/login_link/approve"
 }

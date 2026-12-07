@@ -64,6 +64,9 @@
 		AF1D00202F2A000100A1B2C3 /* AuthflowState+Run.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D001F2F2A000100A1B2C3 /* AuthflowState+Run.swift */; };
 		AF1D00222F2A000100A1B2C3 /* AuthflowAsync.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00212F2A000100A1B2C3 /* AuthflowAsync.swift */; };
 		AF1D00242F2A000100A1B2C3 /* AuthflowSerializationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00232F2A000100A1B2C3 /* AuthflowSerializationTests.swift */; };
+		AF1D00262F2A000100A1B2C3 /* AuthflowLoginLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00252F2A000100A1B2C3 /* AuthflowLoginLink.swift */; };
+		AF1D00282F2A000100A1B2C3 /* AuthflowCancellable.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00272F2A000100A1B2C3 /* AuthflowCancellable.swift */; };
+		AF1D002A2F2A000100A1B2C3 /* AuthflowLoginLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00292F2A000100A1B2C3 /* AuthflowLoginLinkTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -145,6 +148,9 @@
 		AF1D001F2F2A000100A1B2C3 /* AuthflowState+Run.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AuthflowState+Run.swift"; sourceTree = "<group>"; };
 		AF1D00212F2A000100A1B2C3 /* AuthflowAsync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowAsync.swift; sourceTree = "<group>"; };
 		AF1D00232F2A000100A1B2C3 /* AuthflowSerializationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowSerializationTests.swift; sourceTree = "<group>"; };
+		AF1D00252F2A000100A1B2C3 /* AuthflowLoginLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowLoginLink.swift; sourceTree = "<group>"; };
+		AF1D00272F2A000100A1B2C3 /* AuthflowCancellable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowCancellable.swift; sourceTree = "<group>"; };
+		AF1D00292F2A000100A1B2C3 /* AuthflowLoginLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowLoginLinkTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -207,6 +213,7 @@
 				AF1D00152F2A000100A1B2C3 /* TokenRequestBodyTests.swift */,
 				AF1D001B2F2A000100A1B2C3 /* AuthflowRequestTests.swift */,
 				AF1D00232F2A000100A1B2C3 /* AuthflowSerializationTests.swift */,
+				AF1D00292F2A000100A1B2C3 /* AuthflowLoginLinkTests.swift */,
 			);
 			name = AuthgearTests;
 			path = Tests/AuthgearTests;
@@ -294,6 +301,8 @@
 				AF1D001D2F2A000100A1B2C3 /* Authflow.swift */,
 				AF1D001F2F2A000100A1B2C3 /* AuthflowState+Run.swift */,
 				AF1D00212F2A000100A1B2C3 /* AuthflowAsync.swift */,
+				AF1D00252F2A000100A1B2C3 /* AuthflowLoginLink.swift */,
+				AF1D00272F2A000100A1B2C3 /* AuthflowCancellable.swift */,
 			);
 			path = authflow;
 			sourceTree = "<group>";
@@ -428,6 +437,8 @@
 				AF1D001E2F2A000100A1B2C3 /* Authflow.swift in Sources */,
 				AF1D00202F2A000100A1B2C3 /* AuthflowState+Run.swift in Sources */,
 				AF1D00222F2A000100A1B2C3 /* AuthflowAsync.swift in Sources */,
+				AF1D00262F2A000100A1B2C3 /* AuthflowLoginLink.swift in Sources */,
+				AF1D00282F2A000100A1B2C3 /* AuthflowCancellable.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -445,6 +456,7 @@
 				AF1D00162F2A000100A1B2C3 /* TokenRequestBodyTests.swift in Sources */,
 				AF1D001C2F2A000100A1B2C3 /* AuthflowRequestTests.swift in Sources */,
 				AF1D00242F2A000100A1B2C3 /* AuthflowSerializationTests.swift in Sources */,
+				AF1D002A2F2A000100A1B2C3 /* AuthflowLoginLinkTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

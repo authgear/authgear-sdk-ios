@@ -115,6 +115,30 @@ public extension Authflow {
         runWithHandler({ try await self.accountRecoveryWithLink(link) }, handler: handler)
     }
 
+    // MARK: - Login link
+
+    /// Checks that a login link can be approved, before asking the user to approve it.
+    /// The link is the one the user opened, on any device; no flow on this device is needed.
+    /// Fails with `AuthflowError.invalidLink` when the link has no code, and with the server's error,
+    /// such as `InvalidOTPCode`, when the link is invalid or has expired.
+    func inspectLoginLink(_ link: URL) async throws {
+        try await sendLoginLink(link, path: AuthflowPath.loginLinkInspect)
+    }
+
+    func inspectLoginLink(_ link: URL, handler: @escaping (Result<Void, Error>) -> Void) {
+        runWithHandler({ try await self.inspectLoginLink(link) }, handler: handler)
+    }
+
+    /// Approves a login link. The flow that sent it, on this or another device, can then continue:
+    /// `AuthflowLoginLinkState.waitForApproval()` returns. See `inspectLoginLink(_:)` for the errors.
+    func approveLoginLink(_ link: URL) async throws {
+        try await sendLoginLink(link, path: AuthflowPath.loginLinkApprove)
+    }
+
+    func approveLoginLink(_ link: URL, handler: @escaping (Result<Void, Error>) -> Void) {
+        runWithHandler({ try await self.approveLoginLink(link) }, handler: handler)
+    }
+
     // MARK: - Finish
 
     /// Signs the user in with a finished login flow.
@@ -257,6 +281,18 @@ extension Authflow {
         return try await wrappingErrors {
             let data = try await apiClient.requestAuthflow(path: path, body: JSONEncoder().encode(body))
             return try AuthflowResponse.decodeState(result: AuthflowResponse.decodeResult(data: data), context: context)
+        }
+    }
+
+    private func sendLoginLink(_ link: URL, path: String) async throws {
+        guard let code = authflowLinkCode(link) else {
+            throw AuthflowError.invalidLink
+        }
+        let apiClient = authgear.apiClient
+        try await wrappingErrors {
+            let data = try await apiClient.requestAuthflow(path: path, body: JSONEncoder().encode(LoginLinkCodeRequest(code: code)))
+            // The result is empty; reading it checks that the response is one of the API.
+            _ = try AuthflowResponse.decodeResult(data: data)
         }
     }
 

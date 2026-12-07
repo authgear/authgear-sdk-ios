@@ -308,6 +308,8 @@ public class Authgear {
     let name: String
     let clientId: String
     let apiClient: AuthAPIClient
+    /// The session the app passed to `init`, for the websocket of a login link.
+    let urlSession: URLSession
     let storage: ContainerStorage
     var tokenStorage: TokenStorage
     var sharedStorage: InterAppSharedStorage
@@ -401,6 +403,7 @@ public class Authgear {
             namespace: self.name,
             sharedStorage: self.sharedStorage
         )
+        self.urlSession = urlSession
         self.apiClient = DefaultAuthAPIClient(
             urlSession: urlSession,
             endpoint: URL(string: endpoint)!,
