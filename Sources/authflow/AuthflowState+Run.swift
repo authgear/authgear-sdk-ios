@@ -54,9 +54,11 @@ public extension AuthflowState {
 extension AuthflowState {
     /// The server deletes a flow once it finishes, so a finished state takes no input.
     private func rejectIfFinished() throws {
-        if self is AuthflowFinishedState {
-            throw AuthgearError.runtimeError("The flow has finished. Pass the state to finishLogin() or another finish method.")
+        guard self is AuthflowFinishedState else { return }
+        if let finish = authflowMethodNames(context.createdFlowType).finish {
+            throw AuthgearError.runtimeError("The flow has finished. Pass the state to \(finish).")
         }
+        throw AuthgearError.runtimeError("The flow has finished.")
     }
 
     /// Sends a request about this flow, and returns the state in the response with this state's context.

@@ -574,10 +574,11 @@ final class AuthflowDecodingTests: XCTestCase {
         XCTAssertEqual(state.context.createdFlowType, .signupLogin)
     }
 
-    func testAFinishedAccountRecoveryFlowIsAPlainState() throws {
+    func testAFinishedAccountRecoveryFlowIsAFinishedStateWithNoCode() throws {
         let state = try decode(action: #"{"type": "finished", "data": {"finish_redirect_uri": "https://auth.example.com/flows/reset_password_success"}}"#, type: "account_recovery", flowType: .accountRecovery)
-        XCTAssertTrue(type(of: state) == AuthflowState.self)
+        XCTAssertTrue(state is AuthflowFinishedState)
         XCTAssertTrue(state.isFinished)
+        XCTAssertNil((state as? AuthflowFinishedState)?.code)
         guard case let .finished(data) = state.action.data else { return XCTFail("\(state.action.data)") }
         XCTAssertEqual(data.finishRedirectURI, "https://auth.example.com/flows/reset_password_success")
     }
