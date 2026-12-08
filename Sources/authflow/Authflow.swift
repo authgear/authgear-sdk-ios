@@ -130,7 +130,7 @@ public extension Authflow {
     }
 
     /// Approves a login link. The flow that sent it, on this or another device, can then continue:
-    /// `AuthflowLoginLinkState.waitForApproval()` returns. See `inspectLoginLink(_:)` for the errors.
+    /// `AuthflowLoginLinkState.waitForLoginLinkApproval()` returns. See `inspectLoginLink(_:)` for the errors.
     func approveLoginLink(_ link: URL) async throws {
         try await sendLoginLink(link, path: AuthflowPath.loginLinkApprove)
     }
