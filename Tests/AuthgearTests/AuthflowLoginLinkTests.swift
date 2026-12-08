@@ -84,13 +84,13 @@ final class AuthflowLoginLinkTests: XCTestCase {
 
     func testTheDecodedStateIsWaitedOnThroughItsWebsocketURL() async throws {
         let script = try Script(states: [.success(loginLinkState(canCheck: true))])
-        _ = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
+        _ = try await awaitLoginLinkApproval(state: waitingState(), environment: script.environment)
         XCTAssertEqual(script.connectedURLs, [URL(string: websocketURL)])
     }
 
     func testAlreadyApprovedChecksWithoutReceiving() async throws {
         let script = try Script(states: [.success(loginLinkState(canCheck: true))])
-        let next = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
+        let next = try await awaitLoginLinkApproval(state: waitingState(), environment: script.environment)
         XCTAssertEqual(next.stateToken, "authflowstate_checked")
         XCTAssertEqual(script.checkedStates.count, 1)
         XCTAssertEqual(script.receiveCount, 0)
@@ -102,7 +102,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
             states: [.success(loginLinkState()), .success(loginLinkState(canCheck: true))],
             messages: [[.success(refreshMessage)]]
         )
-        _ = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
+        _ = try await awaitLoginLinkApproval(state: waitingState(), environment: script.environment)
         XCTAssertEqual(script.refreshCount, 2)
         XCTAssertEqual(script.checkedStates.count, 1)
         // The latest state is checked.
@@ -116,7 +116,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
             states: [.success(loginLinkState()), .success(loginLinkState(canCheck: true))],
             messages: [[.success(#"{"kind":"other"}"#), .success("not json"), .success("[]"), .success(refreshMessage)]]
         )
-        _ = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
+        _ = try await awaitLoginLinkApproval(state: waitingState(), environment: script.environment)
         XCTAssertEqual(script.refreshCount, 2)
         XCTAssertEqual(script.receiveCount, 4)
     }
@@ -126,7 +126,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
             states: [.success(loginLinkState()), .success(loginLinkState()), .success(loginLinkState(canCheck: true))],
             messages: [[.success(refreshMessage), .success(refreshMessage)]]
         )
-        _ = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
+        _ = try await awaitLoginLinkApproval(state: waitingState(), environment: script.environment)
         XCTAssertEqual(script.refreshCount, 3)
         XCTAssertEqual(script.checkedStates.count, 1)
     }
@@ -138,7 +138,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
             states: [.success(loginLinkState()), .success(loginLinkState(canCheck: true))],
             messages: [[.failure(URLError(.networkConnectionLost))], []]
         )
-        _ = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
+        _ = try await awaitLoginLinkApproval(state: waitingState(), environment: script.environment)
         XCTAssertEqual(script.connections.count, 2)
         XCTAssertEqual(script.refreshCount, 2)
         XCTAssertEqual(script.sleeps, [1])
@@ -150,7 +150,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
             states: [.success(loginLinkState()), .success(loginLinkState()), .success(loginLinkState(canCheck: true))],
             messages: [[.failure(URLError(.networkConnectionLost))], [.failure(URLError(.networkConnectionLost))], []]
         )
-        _ = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
+        _ = try await awaitLoginLinkApproval(state: waitingState(), environment: script.environment)
         XCTAssertEqual(script.sleeps, [1, 1])
         XCTAssertEqual(script.connections.count, 3)
         XCTAssertEqual(script.checkedStates.count, 1)
@@ -159,7 +159,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
     func testAConnectionThatCannotBeOpenedFailsTheWait() async throws {
         let script = try Script(states: [], opens: [false])
         do {
-            _ = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
+            _ = try await awaitLoginLinkApproval(state: waitingState(), environment: script.environment)
             XCTFail("did not throw")
         } catch let AuthgearError.error(error as URLError) {
             XCTAssertEqual(error.code, .cannotConnectToHost)
@@ -172,7 +172,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
     func testAFailedRefreshFailsTheWait() async throws {
         let script = Script(states: [.failure(AuthgearError.error(URLError(.notConnectedToInternet)))])
         do {
-            _ = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
+            _ = try await awaitLoginLinkApproval(state: waitingState(), environment: script.environment)
             XCTFail("did not throw")
         } catch let AuthgearError.error(error as URLError) {
             XCTAssertEqual(error.code, .notConnectedToInternet)
@@ -185,7 +185,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
     func testAFailedCheckIsNotRetried() async throws {
         let script = try Script(states: [.success(loginLinkState(canCheck: true))], checkError: URLError(.networkConnectionLost))
         do {
-            _ = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
+            _ = try await awaitLoginLinkApproval(state: waitingState(), environment: script.environment)
             XCTFail("did not throw")
         } catch let error as URLError {
             XCTAssertEqual(error.code, .networkConnectionLost)
@@ -198,7 +198,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
     func testAServerErrorFailsTheWaitWithoutRetrying() async throws {
         let script = try Script(states: [.failure(serverError())])
         do {
-            _ = try await waitForLoginLinkApproval(state: waitingState(), environment: script.environment)
+            _ = try await awaitLoginLinkApproval(state: waitingState(), environment: script.environment)
             XCTFail("did not throw")
         } catch let AuthgearError.serverError(error) {
             XCTAssertEqual(error.reason, "AuthenticationFlowNotFound")
@@ -215,7 +215,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
         let script = try Script(states: [.success(loginLinkState())], messages: [[]])
         let state = try waitingState()
         let environment = script.environment
-        let task = Task { try await waitForLoginLinkApproval(state: state, environment: environment) }
+        let task = Task { try await awaitLoginLinkApproval(state: state, environment: environment) }
         await fulfillment(of: [script.receiving], timeout: 5)
         task.cancel()
         await assertCancelled(result(of: task))
@@ -228,7 +228,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
         let script = try Script(states: [.success(loginLinkState(canCheck: true))], slowRefresh: true)
         let state = try waitingState()
         let environment = script.environment
-        let task = Task { try await waitForLoginLinkApproval(state: state, environment: environment) }
+        let task = Task { try await awaitLoginLinkApproval(state: state, environment: environment) }
         await fulfillment(of: [script.refreshing], timeout: 5)
         task.cancel()
         await assertCancelled(result(of: task))
@@ -241,7 +241,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
         let script = try Script(states: [.success(loginLinkState())], messages: [[.failure(URLError(.networkConnectionLost))]], realSleep: true)
         let state = try waitingState()
         let environment = script.environment
-        let task = Task { try await waitForLoginLinkApproval(state: state, environment: environment) }
+        let task = Task { try await awaitLoginLinkApproval(state: state, environment: environment) }
         await fulfillment(of: [script.sleeping], timeout: 5)
         task.cancel()
         await assertCancelled(result(of: task))
@@ -255,7 +255,7 @@ final class AuthflowLoginLinkTests: XCTestCase {
         let calledAgain = expectation(description: "handler called again")
         calledAgain.isInverted = true
         var calls = 0
-        let cancellable = state.waitForApproval { result in
+        let cancellable = state.waitForLoginLinkApproval { result in
             XCTAssertTrue(Thread.isMainThread)
             calls += 1
             if calls > 1 {

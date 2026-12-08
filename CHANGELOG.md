@@ -31,7 +31,7 @@ Entries below start from the `3.0.0` release; see the git tags for the history o
   - `AuthflowState.batchInput()`
   - `AuthflowState.refresh()`
   - `AuthflowState.serialize()`
-  - `AuthflowLoginLinkState.waitForApproval()`
+  - `AuthflowLoginLinkState.waitForLoginLinkApproval()`
 
 ### Changed
 

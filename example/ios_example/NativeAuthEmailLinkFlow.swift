@@ -142,7 +142,7 @@ struct NativeAuthEmailLinkFlow: View {
         let id = waitID
         waitTask = Task { @MainActor in
             do {
-                let next = try await sent.waitForApproval()
+                let next = try await sent.waitForLoginLinkApproval()
                 // A replaced wait can still complete, when its link was approved just before Resend.
                 // The flow has moved on, so this wait becomes the current one: finish it, and stop the other.
                 if id != waitID {

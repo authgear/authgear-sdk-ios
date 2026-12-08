@@ -9,7 +9,7 @@ public extension AuthflowLoginLinkState {
     ///
     /// Cancel the task to stop waiting; the call then fails with `AuthgearError.cancel`, unless the approval
     /// was already being checked, which returns the next state as usual.
-    func waitForApproval() async throws -> AuthflowState {
+    func waitForLoginLinkApproval() async throws -> AuthflowState {
         let urlSession = context.authgear.urlSession
         let environment = AuthflowLoginLinkEnvironment(
             connect: { URLSessionWebSocketConnection(urlSession: urlSession, url: $0) },
@@ -17,14 +17,14 @@ public extension AuthflowLoginLinkState {
             check: { try await $0.input(["check": true]) },
             sleep: { try await Task.sleep(nanoseconds: $0 * 1_000_000_000) }
         )
-        return try await waitForLoginLinkApproval(state: self, environment: environment)
+        return try await awaitLoginLinkApproval(state: self, environment: environment)
     }
 
     /// Waits until the user opens the login link. Call `cancel()` on the returned value to stop waiting;
     /// `handler` is then called with `AuthgearError.cancel`.
     @discardableResult
-    func waitForApproval(handler: @escaping (Result<AuthflowState, Error>) -> Void) -> AuthflowCancellable {
-        AuthflowCancellable(task: runWithHandler({ try await self.waitForApproval() }, handler: handler))
+    func waitForLoginLinkApproval(handler: @escaping (Result<AuthflowState, Error>) -> Void) -> AuthflowCancellable {
+        AuthflowCancellable(task: runWithHandler({ try await self.waitForLoginLinkApproval() }, handler: handler))
     }
 }
 
@@ -50,7 +50,7 @@ struct AuthflowLoginLinkEnvironment {
 let authflowLoginLinkReconnectDelay: UInt64 = 1
 
 /// Waits for the link of `state` to be approved, and passes `{"check": true}` to the latest state.
-func waitForLoginLinkApproval(state: AuthflowLoginLinkState, environment: AuthflowLoginLinkEnvironment) async throws -> AuthflowState {
+func awaitLoginLinkApproval(state: AuthflowLoginLinkState, environment: AuthflowLoginLinkEnvironment) async throws -> AuthflowState {
     let slot = AuthflowLoginLinkConnectionSlot()
     let approved: AuthflowState
     do {
