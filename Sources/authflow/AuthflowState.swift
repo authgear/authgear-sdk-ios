@@ -54,9 +54,11 @@ public final class AuthflowLoginLinkState: AuthflowState {
     }
 }
 
-/// A flow that has finished. Pass it to the finish method of the flow to get the user signed in.
+/// A flow that has finished. It accepts no further input. Pass it to the finish method of the flow to get the user signed
+/// in, if the flow has one: an account recovery flow issues no code, so it has none.
 public final class AuthflowFinishedState: AuthflowState {
-    let code: String
+    /// nil for an account recovery flow.
+    let code: String?
 
     init(
         stateToken: String,
@@ -65,7 +67,7 @@ public final class AuthflowFinishedState: AuthflowState {
         action: AuthflowAction,
         rawResult: [String: Any],
         context: AuthflowStateContext,
-        code: String
+        code: String?
     ) {
         self.code = code
         super.init(stateToken: stateToken, type: type, name: name, action: action, rawResult: rawResult, context: context)

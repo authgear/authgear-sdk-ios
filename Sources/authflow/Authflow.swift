@@ -313,7 +313,7 @@ extension Authflow {
 }
 
 /// The start and finish method of each flow type, for messages that tell the developer which to use.
-private func authflowMethodNames(_ flowType: AuthflowType) -> (start: String, finish: String?) {
+func authflowMethodNames(_ flowType: AuthflowType) -> (start: String, finish: String?) {
     switch flowType {
     case .login: return ("login()", "finishLogin()")
     case .signup: return ("signup()", "finishSignup()")
@@ -341,5 +341,8 @@ func validateFinish(_ state: AuthflowFinishedState, flowType: AuthflowType, cont
     guard let verifier = state.context.codeVerifier else {
         throw AuthgearError.runtimeError("unexpected state: a finished flow has no code verifier. Contact Authgear support.")
     }
-    return (state.code, verifier)
+    guard let code = state.code else {
+        throw AuthgearError.runtimeError("unexpected state: a finished flow has no code. Contact Authgear support.")
+    }
+    return (code, verifier)
 }

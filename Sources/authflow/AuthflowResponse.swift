@@ -25,9 +25,9 @@ enum AuthflowResponse {
             rawData: rawData
         )
 
-        // Account recovery issues no code, so a finished account recovery flow stays a plain state.
-        if case let .finished(finished) = action.data, context.createdFlowType != .accountRecovery {
-            guard let code = finished.code else {
+        if case let .finished(finished) = action.data {
+            // Account recovery issues no code; every other flow does.
+            if finished.code == nil, context.createdFlowType != .accountRecovery {
                 throw AuthgearError.runtimeError("unexpected response from the server: a finished flow has no code. Contact Authgear support.")
             }
             return AuthflowFinishedState(
@@ -37,7 +37,7 @@ enum AuthflowResponse {
                 action: action,
                 rawResult: result,
                 context: context,
-                code: code
+                code: finished.code
             )
         }
         if case let .verifyOOBOTPData(verify) = action.data, verify.otpForm == .link, let websocketURL = verify.websocketURL {

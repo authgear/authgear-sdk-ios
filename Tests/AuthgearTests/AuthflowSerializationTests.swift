@@ -139,6 +139,26 @@ final class AuthflowSerializationTests: XCTestCase {
         }
     }
 
+    func testAFinishedAccountRecoveryStateHasNoFinishMethodAndTakesNoInput() async throws {
+        let recovery = try XCTUnwrap(try state(
+            #"{"type": "finished", "data": {}}"#,
+            type: "account_recovery",
+            flowType: .accountRecovery,
+            authgear: makeAuthgear(name: "a")
+        ) as? AuthflowFinishedState)
+        XCTAssertNil(recovery.code)
+        XCTAssertThrowsError(try validateFinish(recovery, flowType: .login, containerName: "a")) { error in
+            guard case let AuthgearError.runtimeError(message) = error else { return XCTFail("\(error)") }
+            XCTAssertEqual(message, "finishLogin() was called with a state from accountRecovery(), which has no finish method. The flow is complete when isFinished is true.")
+        }
+        do {
+            _ = try await recovery.input(["a": 1])
+            XCTFail("input did not throw")
+        } catch let AuthgearError.runtimeError(message) {
+            XCTAssertEqual(message, "The flow has finished.")
+        }
+    }
+
     func testValidateFinishWithAnotherContainer() throws {
         let finished = try XCTUnwrap(try state(finishedAction, authgear: makeAuthgear(name: "a")) as? AuthflowFinishedState)
         XCTAssertThrowsError(try validateFinish(finished, flowType: .login, containerName: "b")) { error in
@@ -149,7 +169,7 @@ final class AuthflowSerializationTests: XCTestCase {
 
     func testAFinishedStateTakesNoInputAndSendsNoRequest() async throws {
         let finished = try state(finishedAction, authgear: makeAuthgear(name: "a"))
-        let expected = "The flow has finished. Pass the state to finishLogin() or another finish method."
+        let expected = "The flow has finished. Pass the state to finishLogin()."
         let calls: [(String, () async throws -> AuthflowState)] = [
             ("input", { try await finished.input(["code": "123456"]) }),
             ("batchInput", { try await finished.batchInput([["code": "123456"]]) }),
