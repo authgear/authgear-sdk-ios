@@ -45,6 +45,9 @@ final class NativeAuthModel: ObservableObject {
         if case AuthgearError.cancel = error {
             return
         }
+        if case NativeAuthPasskeyError.cancelled = error {
+            return
+        }
         errorMessage = Self.describe(error)
     }
 

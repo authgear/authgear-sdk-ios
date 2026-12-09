@@ -1,5 +1,4 @@
 import AuthenticationServices
-import Authgear
 import SwiftUI
 
 // Passkeys for the Authflow steps `primary_passkey` and `prompt_create_passkey`.
@@ -63,6 +62,23 @@ struct NativeAuthPasskeyCreation: Encodable {
     let clientExtensionResults: [String: String] = [:]
 }
 
+/// The errors of the passkey sheet. The example does not throw the SDK's errors.
+enum NativeAuthPasskeyError: LocalizedError {
+    /// The user closed the sheet.
+    case cancelled
+    /// The options of the step, or the credential the system returned, cannot be used.
+    case invalid(String)
+
+    var errorDescription: String? {
+        switch self {
+        case .cancelled:
+            return "The passkey sheet was closed"
+        case let .invalid(message):
+            return message
+        }
+    }
+}
+
 /// Shows the system passkey sheet for the WebAuthn options of a step.
 @MainActor
 final class NativeAuthPasskey: NSObject {
@@ -74,7 +90,7 @@ final class NativeAuthPasskey: NSObject {
     func assertion(requestOptions: [String: Any]) async throws -> NativeAuthPasskeyAssertion {
         let options = try Self.publicKeyOptions(requestOptions)
         guard let rpID = options["rpId"] as? String else {
-            throw AuthgearError.runtimeError("request_options has no rpId")
+            throw NativeAuthPasskeyError.invalid("request_options has no rpId")
         }
         let provider = ASAuthorizationPlatformPublicKeyCredentialProvider(relyingPartyIdentifier: rpID)
         let request = try provider.createCredentialAssertionRequest(challenge: Self.data(options, "challenge"))
@@ -87,7 +103,7 @@ final class NativeAuthPasskey: NSObject {
             request.userVerificationPreference = ASAuthorizationPublicKeyCredentialUserVerificationPreference(rawValue: preference)
         }
         guard let credential = try await authorize(request).credential as? ASAuthorizationPlatformPublicKeyCredentialAssertion else {
-            throw AuthgearError.runtimeError("The system returned an unexpected credential")
+            throw NativeAuthPasskeyError.invalid("The system returned an unexpected credential")
         }
         let id = Self.base64URL(credential.credentialID)
         return NativeAuthPasskeyAssertion(
@@ -109,7 +125,7 @@ final class NativeAuthPasskey: NSObject {
         guard let rp = options["rp"] as? [String: Any], let rpID = rp["id"] as? String,
               let user = options["user"] as? [String: Any], let name = user["name"] as? String
         else {
-            throw AuthgearError.runtimeError("creation_options has no rp.id or user.name")
+            throw NativeAuthPasskeyError.invalid("creation_options has no rp.id or user.name")
         }
         let provider = ASAuthorizationPlatformPublicKeyCredentialProvider(relyingPartyIdentifier: rpID)
         let request = try provider.createCredentialRegistrationRequest(
@@ -126,7 +142,7 @@ final class NativeAuthPasskey: NSObject {
         guard let credential = try await authorize(request).credential as? ASAuthorizationPlatformPublicKeyCredentialRegistration,
               let attestationObject = credential.rawAttestationObject
         else {
-            throw AuthgearError.runtimeError("The system returned an unexpected credential")
+            throw NativeAuthPasskeyError.invalid("The system returned an unexpected credential")
         }
         let id = Self.base64URL(credential.credentialID)
         return NativeAuthPasskeyCreation(
@@ -155,14 +171,14 @@ final class NativeAuthPasskey: NSObject {
     /// The `publicKey` of the options a step gives.
     private static func publicKeyOptions(_ options: [String: Any]) throws -> [String: Any] {
         guard let publicKey = options["publicKey"] as? [String: Any] else {
-            throw AuthgearError.runtimeError("The options have no publicKey")
+            throw NativeAuthPasskeyError.invalid("The options have no publicKey")
         }
         return publicKey
     }
 
     private static func data(_ object: [String: Any], _ key: String) throws -> Data {
         guard let string = object[key] as? String, let data = Data(base64URL: string) else {
-            throw AuthgearError.runtimeError("\(key) is not base64url")
+            throw NativeAuthPasskeyError.invalid("\(key) is not base64url")
         }
         return data
     }
@@ -193,7 +209,7 @@ extension NativeAuthPasskey: ASAuthorizationControllerDelegate {
         // Closing the sheet is not an error of the flow.
         if (error as NSError).domain == ASAuthorizationError.errorDomain,
            (error as NSError).code == ASAuthorizationError.canceled.rawValue {
-            continuation?.resume(throwing: AuthgearError.cancel)
+            continuation?.resume(throwing: NativeAuthPasskeyError.cancelled)
         } else {
             continuation?.resume(throwing: error)
         }
