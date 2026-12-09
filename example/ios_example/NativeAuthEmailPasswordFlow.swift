@@ -21,6 +21,9 @@ import SwiftUI
 //       - type: create_authenticator
 //         one_of:
 //         - authentication: secondary_oob_otp_sms
+//   # Offers to create a passkey, which the user can skip. It needs the passkey config in
+//   # NativeAuthPasskey.swift.
+//   - type: prompt_create_passkey
 // login_flows:
 // - name: demo_email_password_sms_2fa
 //   steps:
@@ -30,11 +33,15 @@ import SwiftUI
 //   - type: authenticate
 //     one_of:
 //     - authentication: primary_password
-//   # Optional, so a user without SMS 2FA, such as a promoted user, can log in.
-//   - type: authenticate
-//     optional: true
-//     one_of:
-//     - authentication: secondary_oob_otp_sms
+//       steps:
+//       # Optional, so a user without SMS 2FA, such as a promoted user, can log in.
+//       - type: authenticate
+//         optional: true
+//         one_of:
+//         - authentication: secondary_oob_otp_sms
+//     # Offered next to the password, for a user who has a passkey. It finishes the login
+//     # alone, because the second factor is a step of the password only.
+//     - authentication: primary_passkey
 //   - type: check_account_status
 // signup_login_flows:
 // - name: demo_email_password_sms_2fa
@@ -63,6 +70,7 @@ struct NativeAuthEmailPasswordFlow: View {
         case newPassword
         case phoneFor2FA
         case verifyPhoneFor2FA
+        case createPasskey
         // Login
         case password
         case smsCode
@@ -74,6 +82,9 @@ struct NativeAuthEmailPasswordFlow: View {
     @StateObject private var model = NativeAuthModel()
     @State private var step = Step.starting
     @State private var state: AuthflowState?
+    // The WebAuthn options of the passkey the login step offers, and of the one the signup step creates.
+    @State private var passkeyRequestOptions: [String: Any]?
+    @State private var passkeyCreationOptions: [String: Any]?
 
     private var title: String {
         switch mode {
@@ -114,8 +125,15 @@ struct NativeAuthEmailPasswordFlow: View {
             NativeAuthStepForm(message: "Enter the code sent to your phone.", field: .code, buttonTitle: "Verify", onResend: resend) { code in
                 submit(["code": code])
             }
+        case .createPasskey:
+            NativeAuthPasskeyPrompt(onCreate: createPasskey, onSkip: skipPasskey)
         case .password:
-            NativeAuthStepForm(message: "Enter your password.", field: .password, buttonTitle: "Log in") { password in
+            NativeAuthStepForm(
+                message: "Enter your password.",
+                field: .password,
+                buttonTitle: "Log in",
+                onPasskey: passkeyRequestOptions == nil ? nil : signInWithPasskey
+            ) { password in
                 submit(["authentication": "primary_password", "password": password])
             }
         }
@@ -150,6 +168,29 @@ struct NativeAuthEmailPasswordFlow: View {
         }
     }
 
+    private func signInWithPasskey() {
+        guard let state = state, let options = passkeyRequestOptions else { return }
+        model.run {
+            let assertion = try await NativeAuthPasskey().assertion(requestOptions: options)
+            try await advance(to: state.input([
+                "authentication": AuthflowAuthentication.primaryPasskey,
+                "assertion_response": assertion
+            ]))
+        }
+    }
+
+    private func createPasskey() {
+        guard let state = state, let options = passkeyCreationOptions else { return }
+        model.run {
+            let creation = try await NativeAuthPasskey().creation(creationOptions: options)
+            try await advance(to: state.input(["creation_response": creation]))
+        }
+    }
+
+    private func skipPasskey() {
+        submit(["skip": true])
+    }
+
     /// Shows the screen for the state the server returned. The order is the one of the config above.
     private func advance(to next: AuthflowState) async throws {
         if let finished = next as? AuthflowFinishedState {
@@ -160,6 +201,9 @@ struct NativeAuthEmailPasswordFlow: View {
             // A signupLogin flow becomes a login or a signup flow once the email is entered.
             if next.type == .login {
                 try expectStep(next, .authenticate, config: Self.config)
+                if case let .authenticationData(data) = next.action.data {
+                    passkeyRequestOptions = data.options.first { $0.authentication == .primaryPasskey }?.requestOptions
+                }
                 step = .password
             } else {
                 try expectStep(next, .verify, config: Self.config)
@@ -187,7 +231,17 @@ struct NativeAuthEmailPasswordFlow: View {
             state = codeSent
             step = .smsCode
             return
-        case .starting, .verifyPhoneFor2FA, .smsCode:
+        case .verifyPhoneFor2FA:
+            // The last step of the signup flow offers a passkey, when the config has it.
+            guard next.action.type == .promptCreatePasskey,
+                  case let .createPasskeyData(data) = next.action.data,
+                  let creationOptions = data.creationOptions
+            else {
+                throw NativeAuthUnexpectedStep(message: "Expected the flow to finish. Check that authgear.yaml has the config in \(Self.config).")
+            }
+            passkeyCreationOptions = creationOptions
+            step = .createPasskey
+        case .starting, .createPasskey, .smsCode:
             throw NativeAuthUnexpectedStep(message: "Expected the flow to finish. Check that authgear.yaml has the config in \(Self.config).")
         }
         state = next

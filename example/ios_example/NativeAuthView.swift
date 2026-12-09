@@ -28,6 +28,8 @@ import SwiftUI
 //
 // The client must be a first-party client. If it has x_authentication_flow_allowlist,
 // list these flow names in it.
+//
+// The passkey steps of the email + password flow need more config: see NativeAuthPasskey.swift.
 
 struct NativeAuthView: View {
     @EnvironmentObject private var app: App
