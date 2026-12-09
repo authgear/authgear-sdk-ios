@@ -21,6 +21,7 @@
 		F89AEF9024F57A6C00CF5F57 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F89AEF8E24F57A6C00CF5F57 /* LaunchScreen.storyboard */; };
 		AF1E00012F2A000100A1B2C3 /* NativeAuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1E00002F2A000100A1B2C3 /* NativeAuthView.swift */; };
 		AF1E00032F2A000100A1B2C3 /* NativeAuthComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1E00022F2A000100A1B2C3 /* NativeAuthComponents.swift */; };
+		AF1E00F02F2A000100A1B2C3 /* NativeAuthPasskey.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1E00F12F2A000100A1B2C3 /* NativeAuthPasskey.swift */; };
 		AF1E00052F2A000100A1B2C3 /* NativeAuthEmailPasswordFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1E00042F2A000100A1B2C3 /* NativeAuthEmailPasswordFlow.swift */; };
 		AF1E00072F2A000100A1B2C3 /* NativeAuthPhoneOTPFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1E00062F2A000100A1B2C3 /* NativeAuthPhoneOTPFlow.swift */; };
 		AF1E00092F2A000100A1B2C3 /* NativeAuthResetPasswordFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1E00082F2A000100A1B2C3 /* NativeAuthResetPasswordFlow.swift */; };
@@ -77,6 +78,7 @@
 		F89AEFA524F5826400CF5F57 /* Authgear.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = Authgear.xcodeproj; path = ../Authgear.xcodeproj; sourceTree = "<group>"; };
 		AF1E00002F2A000100A1B2C3 /* NativeAuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthView.swift; sourceTree = "<group>"; };
 		AF1E00022F2A000100A1B2C3 /* NativeAuthComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthComponents.swift; sourceTree = "<group>"; };
+		AF1E00F12F2A000100A1B2C3 /* NativeAuthPasskey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthPasskey.swift; sourceTree = "<group>"; };
 		AF1E00042F2A000100A1B2C3 /* NativeAuthEmailPasswordFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthEmailPasswordFlow.swift; sourceTree = "<group>"; };
 		AF1E00062F2A000100A1B2C3 /* NativeAuthPhoneOTPFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthPhoneOTPFlow.swift; sourceTree = "<group>"; };
 		AF1E00082F2A000100A1B2C3 /* NativeAuthResetPasswordFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthResetPasswordFlow.swift; sourceTree = "<group>"; };
@@ -129,6 +131,7 @@
 				7A0B54402555135300718C05 /* ContentView.swift */,
 				AF1E00002F2A000100A1B2C3 /* NativeAuthView.swift */,
 				AF1E00022F2A000100A1B2C3 /* NativeAuthComponents.swift */,
+				AF1E00F12F2A000100A1B2C3 /* NativeAuthPasskey.swift */,
 				AF1E00042F2A000100A1B2C3 /* NativeAuthEmailPasswordFlow.swift */,
 				AF1E00062F2A000100A1B2C3 /* NativeAuthPhoneOTPFlow.swift */,
 				AF1E00082F2A000100A1B2C3 /* NativeAuthResetPasswordFlow.swift */,
@@ -286,6 +289,7 @@
 				7A0B54412555135300718C05 /* ContentView.swift in Sources */,
 				AF1E00012F2A000100A1B2C3 /* NativeAuthView.swift in Sources */,
 				AF1E00032F2A000100A1B2C3 /* NativeAuthComponents.swift in Sources */,
+				AF1E00F02F2A000100A1B2C3 /* NativeAuthPasskey.swift in Sources */,
 				AF1E00052F2A000100A1B2C3 /* NativeAuthEmailPasswordFlow.swift in Sources */,
 				AF1E00072F2A000100A1B2C3 /* NativeAuthPhoneOTPFlow.swift in Sources */,
 				AF1E00092F2A000100A1B2C3 /* NativeAuthResetPasswordFlow.swift in Sources */,

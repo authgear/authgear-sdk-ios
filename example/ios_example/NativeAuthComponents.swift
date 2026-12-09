@@ -83,11 +83,13 @@ enum NativeAuthField {
 }
 
 /// One step of a flow: a message, one field, a submit button, and Resend when the step can send again.
+/// A step that can also use a passkey has a button for it.
 struct NativeAuthStepForm: View {
     let message: String
     let field: NativeAuthField
     let buttonTitle: String
     var onResend: (() -> Void)? = nil
+    var onPasskey: (() -> Void)? = nil
     let onSubmit: (String) -> Void
 
     @State private var text = ""
@@ -102,6 +104,9 @@ struct NativeAuthStepForm: View {
                     .disabled(text.isEmpty)
                 if let onResend = onResend {
                     Button("Resend", action: onResend)
+                }
+                if let onPasskey = onPasskey {
+                    Button("Use a passkey", action: onPasskey)
                 }
             }
         }
@@ -131,6 +136,21 @@ struct NativeAuthStepForm: View {
                 .keyboardType(.URL)
                 .autocapitalization(.none)
                 .disableAutocorrection(true)
+        }
+    }
+}
+
+/// The step that offers to create a passkey, which the user can skip.
+struct NativeAuthPasskeyPrompt: View {
+    let onCreate: () -> Void
+    let onSkip: () -> Void
+
+    var body: some View {
+        Form {
+            Section(footer: Text("Create a passkey to log in without a password next time.")) {
+                Button("Create a passkey", action: onCreate)
+                Button("Skip", action: onSkip)
+            }
         }
     }
 }
