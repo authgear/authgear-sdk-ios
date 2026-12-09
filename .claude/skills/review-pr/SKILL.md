@@ -66,6 +66,7 @@ When a finding could be two of these, file it under the more user-facing one (Bu
    - Literals restating an existing constant or enum (grant types, response types, token types, the code challenge method). Check with `git grep -n '"<value>"' -- Sources`. File it under Bugs if the copy already disagrees with the original.
    - Logic testable without UIKit/WebKit written inline in a view controller or script message handler instead of a pure internal function with a test.
    - Integration code changed without a test (AGENTS.md, "Unit tests for integration code"): a new or changed authorization URL parameter, request body, redirect parsing, bridge message or app2app URL with no test in the diff that asserts the exact wire format. Check that the test asserts the whole query or body, not only the new key, and that it would fail without the change (revert the source hunk, run `make test ONLY=<class>`, restore).
+   - Example app code that throws `AuthgearError` (`.cancel`, `.runtimeError`) to signal its own failure or cancel. The example uses its own error type, and its error display recognises it (AGENTS.md).
    - Dead or unreachable code, and comments that no longer describe the code.
    - Regressions in refactors: a check that existed on one path before the change and is missing on a new path the diff adds (compare the old and new branches of each `if`/`switch`).
    - Example app not updated for a new public option, or still using a removed one.
