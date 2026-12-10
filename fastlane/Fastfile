@@ -33,13 +33,16 @@ platform :ios do
     )
   end
 
-  lane :sdk_test do
+  # only_testing: a test class or method, e.g. AuthgearContainerTests or AuthgearContainerTests/testLogout.
+  lane :sdk_test do |options|
     # Use scan to run tests.
     # It knows how to run available simulators and use the first of them.
     # See https://docs.fastlane.tools/actions/scan/
+    only_testing = options[:only_testing].to_s.empty? ? nil : "Authgear-iOS Tests/#{options[:only_testing]}"
     scan(
       workspace: "./Authgear.xcworkspace",
-      scheme: "Authgear-iOS"
+      scheme: "Authgear-iOS",
+      only_testing: only_testing
     )
   end
 
