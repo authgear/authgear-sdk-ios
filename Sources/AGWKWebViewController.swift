@@ -100,14 +100,17 @@ class AGWKWebViewController: UIViewController, WKNavigationDelegate {
         // Configure layout
         self.view.addSubview(self.webView)
         if #available(iOS 11.0, *) {
-            // Extend the web view to the top edge of the screen.
-            // WKWebView magically offset the content so that the content is not covered by the navigation bar initially.
-            self.webView.topAnchor.constraint(equalTo: self.view.topAnchor).isActive = true
+            // Start the web view below the navigation bar. Under a transparent bar,
+            // the page would scroll behind the bar buttons.
+            self.webView.topAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.topAnchor).isActive = true
             self.webView.leadingAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.leadingAnchor).isActive = true
             self.webView.trailingAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.trailingAnchor).isActive = true
             // Extend the web view to the bottom edge of the screen.
             self.webView.bottomAnchor.constraint(equalTo: self.view.bottomAnchor).isActive = true
         }
+
+        // The navigation bar is transparent, so this shows behind it.
+        self.view.backgroundColor = self.navigationBarBackgroundColor ?? .systemBackground
 
         // Configure the bounce behavior
         self.webView.scrollView.bounces = false
