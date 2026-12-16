@@ -248,4 +248,8 @@ final class AuthorizationURLTests: XCTestCase {
 
         XCTAssertEqual(try serverQuery(url)["max_age"], "300")
     }
+
+    func testSettingsPagePasskey() {
+        XCTAssertEqual(SettingsPage.passkey.rawValue, "/settings/passkey")
+    }
 }
