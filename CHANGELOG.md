@@ -8,6 +8,10 @@ Entries below start from the `3.0.0` release; see the git tags for the history o
 
 ## Unreleased
 
+### Added
+
+- `SettingsPage.passkey` opens the page where the user lists, adds and removes passkeys, with `open(page:)`.
+
 ### Fixed
 
 - A `+` or `;` in a value sent in the authorization URL, such as `xState`, reached the server changed: `+` became a space, and a parameter with `;` was dropped. These values are now sent as given.
