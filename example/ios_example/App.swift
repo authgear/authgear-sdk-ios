@@ -286,6 +286,14 @@ class App: ObservableObject {
         )
     }
 
+    func openPasskeySettings() {
+        container?.open(
+            page: .passkey,
+            colorScheme: self.colorScheme,
+            wechatRedirectURI: App.wechatRedirectURI
+        )
+    }
+
     func changePassword() {
         container?.changePassword(
             colorScheme: self.colorScheme,
