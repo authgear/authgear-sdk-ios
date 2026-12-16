@@ -357,6 +357,12 @@ struct ActionButtonList: View {
                 }.disabled(!configured || !loggedIn || isAnonymous)
 
                 Button(action: {
+                    self.app.openPasskeySettings()
+                }) {
+                    ActionButton(text: "Manage Passkeys")
+                }.disabled(!configured || !loggedIn || isAnonymous)
+
+                Button(action: {
                     self.app.changePassword()
                 }) {
                     ActionButton(text: "Change Password")
