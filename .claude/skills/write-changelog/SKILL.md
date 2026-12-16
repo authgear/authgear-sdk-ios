@@ -39,9 +39,11 @@ Write for someone reading the file once, quickly, right before upgrading.
 A change is breaking when an app that builds and works today can fail to build, or behave differently, after upgrading without changing its own code. [CONTRIBUTING.md](../../../CONTRIBUTING.md) asks for these to be called out "including ones the compiler won't catch":
 
 - a public type, method, parameter or property removed or renamed, or its signature changed
-- a new requirement on a public protocol without a default in a `public extension`, or a new case on a public enum apps may `switch` over. An open enum is the exception: one with an `unknown` case whose doc comment says it may gain cases in a minor release. A new case on it goes under `### Added`
+- a new requirement on a public protocol without a default in a `public extension`
 - a changed default, stricter validation, a different error for the same failure, or a handler now called on a different queue
 - a removed install method (such as CocoaPods) or a removed distribution format (such as a prebuilt framework)
+
+**A new enum case is not breaking.** It goes under `### Added`, although a `switch` that lists every value needs a new branch to compile: no existing code behaves differently, and the fix is one line. It is breaking only if existing code then behaves differently, such as the SDK returning the new value where it returned another known one. A value that arrived as `unknown` may arrive as the new case; that is not breaking.
 
 **Raised minimum versions** (iOS deployment target, Swift tools version, Xcode) can go under `### Changed` in a minor release when raising them is common practice, as when the current Xcode no longer builds for the old iOS version. Give the new and old value, and the last SDK version that still supports the old one. Use `### Breaking` only when the raise is unusual for the ecosystem.
 
