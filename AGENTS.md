@@ -55,11 +55,11 @@ Integration code is whatever builds or reads what crosses a boundary: the author
 
 ### SDK rules
 
-- **The public API is a contract.** Anything declared `public` in `Sources/` is API; everything else is internal. Additive changes (a new method, a new parameter with a default value, a new type) are minor. These are breaking and need a MAJOR version (see CONTRIBUTING.md):
+- **The public API is a contract.** Anything declared `public` in `Sources/` is API; everything else is internal. Additive changes (a new method, a new parameter with a default value, a new type, a new enum case) are minor. These are breaking and need a MAJOR version (see CONTRIBUTING.md):
   - removing or renaming a public symbol, or changing a public signature or parameter label;
   - adding a requirement to a public protocol without a default implementation in a `public extension`;
-  - adding a case to a public enum, which breaks apps that switch over it exhaustively, unless the enum is open: it has an `unknown` case that keeps the raw value, and its doc comment says it may gain cases in a minor release and that apps must keep a `default` branch;
-  - behaviour an app may rely on: a changed default, stricter validation, a different error for the same input, a handler called on a different queue.
+  - behaviour an app may rely on: a changed default, stricter validation, a different error for the same input, a handler called on a different queue, an existing enum case replaced by a new one for the same situation.
+  A new enum case is additive although a `switch` that lists every case needs a new branch to compile, because no existing code behaves differently. An enum decoded from the server has an `unknown` case that keeps the raw value, which may arrive as a new case after an upgrade; its doc comment says so.
   Prefer `@available(*, deprecated, message: ...)` over removal.
 - **Supported platforms.** The minimum iOS version in `Package.swift` and `IPHONEOS_DEPLOYMENT_TARGET` in `Authgear.xcodeproj` must agree. APIs newer than the minimum need `if #available` / `@available`. Raising the minimum goes under `### Changed` in CHANGELOG when it is common practice (current Xcode no longer builds for the old version); removing an install method is `### Breaking` (see `write-changelog`).
 - **Threading.** Public methods take completion handlers. Work runs on the container's worker queue; handlers and `AuthgearDelegate` callbacks are called on the main queue, on every path. A new public method may be `async throws`; it then also gets an overload with the same parameters plus `handler`, which calls the async version and calls `handler` on the main queue. Existing completion-handler methods stay as they are. Touch UIKit/WebKit only on the main queue.
