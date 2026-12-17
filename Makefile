@@ -23,9 +23,11 @@ clean:
 xcframework: clean
 	bundle exec fastlane sdk_xcframework
 
+# Runs the unit tests on a simulator.
+# Run one class or method with ONLY, e.g. make test ONLY=AuthgearContainerTests/testLogout
 .PHONY: test
 test:
-	bundle exec fastlane sdk_test
+	bundle exec fastlane sdk_test only_testing:"$(ONLY)"
 
 # Builds the SDK as a Swift package for iOS, the way SPM consumers build it.
 # xcodebuild is not used because it would pick Authgear.xcworkspace instead

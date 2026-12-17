@@ -257,6 +257,7 @@ public enum SettingsPage: String {
     case settings = "/settings"
     @available(*, deprecated, message: "Use `settings` if you want a list of identities. Use methods like `changeEmail`/`changePhone` instead if you want to change these identities.")
     case identity = "/settings/identities"
+    case passkey = "/settings/passkey"
 }
 
 public enum SettingsAction: String {
@@ -453,13 +454,11 @@ public class Authgear {
 
     func buildAuthorizationURL(request: OIDCAuthenticationRequest, clientID: String, verifier: CodeVerifier?) throws -> URL {
         let configuration = try apiClient.syncFetchOIDCConfiguration()
-        let queryItems = request.toQueryItems(clientID: clientID, verifier: verifier)
-        var urlComponents = URLComponents(
-            url: configuration.authorizationEndpoint,
-            resolvingAgainstBaseURL: false
-        )!
-        urlComponents.queryItems = queryItems
-        return urlComponents.url!
+        return request.toURL(
+            authorizationEndpoint: configuration.authorizationEndpoint,
+            clientID: clientID,
+            verifier: verifier
+        )
     }
 
     private func reauthenticateWithASWebAuthenticationSession(
@@ -1497,6 +1496,7 @@ public class Authgear {
     public func refreshAccessTokenIfNeeded(
         handler: @escaping VoidCompletionHandler
     ) {
+        let handler = withMainQueueHandler(handler)
         accessTokenRefreshQueue.async {
             self.accessTokenRefreshLock.lock()
             func complete(_ result: Result<Void, Error>) {
