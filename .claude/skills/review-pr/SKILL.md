@@ -124,7 +124,7 @@ Re-derive every reported bug, security issue, and objective quality issue with a
 - **Public API claims**: list the added/removed `public` lines with the grep from heading 2, and for a "breaking" claim show the old declaration (`git show <base>:<path>`) beside the new one.
 - **Handler/threading claims**: cite every path through the function (file:line of each `handler(` call and each `return`), and the queue it runs on.
 - **Swallowed-error claims**: cite the call, its error or status type, and what the caller sees on failure.
-- **Wire-format, bridge, origin and redirect claims**: run or add a unit test against the pure function with the input that shows the problem, and quote the result. Delete a throwaway test afterwards.
+- **Wire-format, bridge, origin and redirect claims**: run or add a unit test that drives the public call with that input (AGENTS.md, "Unit tests for integration code"), or one against the pure builder function, that shows the problem, and quote the result. Delete a throwaway test afterwards.
 - **Spec claims**: quote the server spec or server code (authgear-server) beside the SDK line.
 - **Parity claims**: grep the sibling SDK in the workspace (`../authgear-sdk-android`, `../authgear-sdk-js`, `../authgear-sdk-flutter`) and cite what it does; do not assume.
 - **Every `file:line` citation**: re-derive each one against the file on disk after drafting, and quote the line's text beside the number (`grep -n '<exact text>' <file>`). If the text is gone, the finding is stale.
