@@ -258,6 +258,10 @@ func wrapError(error: Error) -> Error {
         return error
     }
 
+    if let error = error as? AuthflowError {
+        return error
+    }
+
     if let asError = error as? ASWebAuthenticationSessionError,
        asError.code == ASWebAuthenticationSessionError.canceledLogin {
         return AuthgearError.cancel
