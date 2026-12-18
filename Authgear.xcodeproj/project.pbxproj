@@ -59,6 +59,7 @@
 		AF1D00162F2A000100A1B2C3 /* TokenRequestBodyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00152F2A000100A1B2C3 /* TokenRequestBodyTests.swift */; };
 		AF1D00182F2A000100A1B2C3 /* AuthflowRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00172F2A000100A1B2C3 /* AuthflowRequests.swift */; };
 		AF1D001A2F2A000100A1B2C3 /* AuthflowLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00192F2A000100A1B2C3 /* AuthflowLink.swift */; };
+		AF1D00912F2A000100A1B2C3 /* AuthflowPublicAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D00902F2A000100A1B2C3 /* AuthflowPublicAPITests.swift */; };
 		AF1D001C2F2A000100A1B2C3 /* AuthflowRequestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D001B2F2A000100A1B2C3 /* AuthflowRequestTests.swift */; };
 		AF1D001E2F2A000100A1B2C3 /* Authflow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D001D2F2A000100A1B2C3 /* Authflow.swift */; };
 		AF1D00202F2A000100A1B2C3 /* AuthflowState+Run.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1D001F2F2A000100A1B2C3 /* AuthflowState+Run.swift */; };
@@ -143,6 +144,7 @@
 		AF1D00152F2A000100A1B2C3 /* TokenRequestBodyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenRequestBodyTests.swift; sourceTree = "<group>"; };
 		AF1D00172F2A000100A1B2C3 /* AuthflowRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowRequests.swift; sourceTree = "<group>"; };
 		AF1D00192F2A000100A1B2C3 /* AuthflowLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowLink.swift; sourceTree = "<group>"; };
+		AF1D00902F2A000100A1B2C3 /* AuthflowPublicAPITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowPublicAPITests.swift; sourceTree = "<group>"; };
 		AF1D001B2F2A000100A1B2C3 /* AuthflowRequestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthflowRequestTests.swift; sourceTree = "<group>"; };
 		AF1D001D2F2A000100A1B2C3 /* Authflow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Authflow.swift; sourceTree = "<group>"; };
 		AF1D001F2F2A000100A1B2C3 /* AuthflowState+Run.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AuthflowState+Run.swift"; sourceTree = "<group>"; };
@@ -211,6 +213,7 @@
 				AF1D000F2F2A000100A1B2C3 /* AuthflowDecodingTests.swift */,
 				AF1D00132F2A000100A1B2C3 /* AuthflowInputTests.swift */,
 				AF1D00152F2A000100A1B2C3 /* TokenRequestBodyTests.swift */,
+				AF1D00902F2A000100A1B2C3 /* AuthflowPublicAPITests.swift */,
 				AF1D001B2F2A000100A1B2C3 /* AuthflowRequestTests.swift */,
 				AF1D00232F2A000100A1B2C3 /* AuthflowSerializationTests.swift */,
 				AF1D00292F2A000100A1B2C3 /* AuthflowLoginLinkTests.swift */,
@@ -454,6 +457,7 @@
 				AF1D00102F2A000100A1B2C3 /* AuthflowDecodingTests.swift in Sources */,
 				AF1D00142F2A000100A1B2C3 /* AuthflowInputTests.swift in Sources */,
 				AF1D00162F2A000100A1B2C3 /* TokenRequestBodyTests.swift in Sources */,
+				AF1D00912F2A000100A1B2C3 /* AuthflowPublicAPITests.swift in Sources */,
 				AF1D001C2F2A000100A1B2C3 /* AuthflowRequestTests.swift in Sources */,
 				AF1D00242F2A000100A1B2C3 /* AuthflowSerializationTests.swift in Sources */,
 				AF1D002A2F2A000100A1B2C3 /* AuthflowLoginLinkTests.swift in Sources */,
