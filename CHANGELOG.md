@@ -8,6 +8,15 @@ and this project follows [Semantic Versioning](https://semver.org/).
 Entries below start from the `3.0.0` release; see the git tags for the history
 of earlier releases.
 
+## [Unreleased]
+
+### Fixed
+
+- `WKWebViewUIImplementation` starts the web view below the navigation bar,
+  so the page no longer scrolls behind the Back and Close buttons. The area
+  behind the transparent bar uses `navigationBarBackgroundColor`, or the
+  system background colour when it isn't set, so it follows dark mode.
+
 ## [4.0.0] - 2026-12-03
 
 ### Breaking
