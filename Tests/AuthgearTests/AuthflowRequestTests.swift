@@ -133,13 +133,16 @@ final class AuthflowRequestTests: XCTestCase {
         let request = AuthflowCreateRequest(
             type: AuthflowType.login.rawValue,
             name: "default",
-            oauth: .init(requestURI: "urn:ietf:params:oauth:request_uri:abc"),
+            oauth: .init(requestURI: "urn:ietf:params:oauth:request_uri:abc", clientID: "client id+1"),
             urlQuery: nil
         )
         XCTAssertEqual(try json(request), [
             "type": "login",
             "name": "default",
-            "oauth": ["request_uri": "urn:ietf:params:oauth:request_uri:abc"]
+            "oauth": [
+                "request_uri": "urn:ietf:params:oauth:request_uri:abc",
+                "client_id": "client id+1"
+            ]
         ] as NSDictionary)
     }
 

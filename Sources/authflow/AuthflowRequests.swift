@@ -58,9 +58,12 @@ func authflowAuthorizationScopes(flowType: AuthflowType, preAuthenticatedURLEnab
 struct AuthflowCreateRequest: Encodable {
     struct OAuth: Encodable {
         let requestURI: String
+        /// The server rejects a request_uri pushed by another client.
+        let clientID: String
 
         enum CodingKeys: String, CodingKey {
             case requestURI = "request_uri"
+            case clientID = "client_id"
         }
     }
 

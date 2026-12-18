@@ -269,7 +269,7 @@ extension Authflow {
         let createRequest = AuthflowCreateRequest(
             type: flowType.rawValue,
             name: name ?? "default",
-            oauth: .init(requestURI: par.requestUri),
+            oauth: .init(requestURI: par.requestUri, clientID: authorizationRequest.clientID),
             urlQuery: nil
         )
         let context = AuthflowStateContext(authgear: authgear, containerName: authgear.name, createdFlowType: flowType, codeVerifier: verifier)
