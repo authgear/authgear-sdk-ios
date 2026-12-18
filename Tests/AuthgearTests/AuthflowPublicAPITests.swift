@@ -1,181 +1,40 @@
 @testable import Authgear
 import XCTest
 
-/// Answers the requests of one test with scripted responses, and records them.
-/// Each test gets its own host, so a request is only ever answered by the stub of the test that sent it.
-private final class StubURLProtocol: URLProtocol {
-    struct Response {
-        let status: Int
-        let body: String
-    }
-
-    struct Request {
-        let method: String
-        let url: URL
-        let headers: [String: String]
-        let body: Data
-    }
-
-    final class Stub {
-        let responses: [String: Response]
-        var requests: [Request] = []
-
-        init(responses: [String: Response]) {
-            self.responses = responses
-        }
-    }
-
-    private static let lock = NSLock()
-    private static var stubs: [String: Stub] = [:]
-
-    static func register(_ stub: Stub, host: String) {
-        lock.lock()
-        defer { lock.unlock() }
-        stubs[host] = stub
-    }
-
-    static func unregister(host: String) {
-        lock.lock()
-        defer { lock.unlock() }
-        stubs[host] = nil
-    }
-
-    /// The requests the stub of `host` received, in order.
-    static func requests(host: String) -> [Request] {
-        lock.lock()
-        defer { lock.unlock() }
-        return stubs[host]?.requests ?? []
-    }
-
-    override class func canInit(with request: URLRequest) -> Bool {
-        true
-    }
-
-    override class func canonicalRequest(for request: URLRequest) -> URLRequest {
-        request
-    }
-
-    override func startLoading() {
-        let url = request.url!
-        let response: Response? = {
-            Self.lock.lock()
-            defer { Self.lock.unlock() }
-            guard let stub = Self.stubs[url.host ?? ""] else { return nil }
-            stub.requests.append(Request(
-                method: request.httpMethod ?? "GET",
-                url: url,
-                headers: request.allHTTPHeaderFields ?? [:],
-                body: Self.body(of: request)
-            ))
-            return stub.responses[url.path]
-        }()
-        guard let response = response else {
-            client?.urlProtocol(self, didFailWithError: URLError(.unsupportedURL))
-            return
-        }
-        let httpResponse = HTTPURLResponse(url: url, statusCode: response.status, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!
-        client?.urlProtocol(self, didReceive: httpResponse, cacheStoragePolicy: .notAllowed)
-        client?.urlProtocol(self, didLoad: Data(response.body.utf8))
-        client?.urlProtocolDidFinishLoading(self)
-    }
-
-    override func stopLoading() {}
-
-    /// URLSession hands the body to a URLProtocol as a stream, not as httpBody.
-    private static func body(of request: URLRequest) -> Data {
-        if let body = request.httpBody {
-            return body
-        }
-        guard let stream = request.httpBodyStream else {
-            return Data()
-        }
-        stream.open()
-        defer { stream.close() }
-        var data = Data()
-        var buffer = [UInt8](repeating: 0, count: 4096)
-        while stream.hasBytesAvailable {
-            let count = stream.read(&buffer, maxLength: buffer.count)
-            if count <= 0 {
-                break
-            }
-            data.append(buffer, count: count)
-        }
-        return data
-    }
-}
-
-/// The test bundle has no keychain, which the default provider keeps its key in.
-private struct FakeDPoPProvider: DPoPProvider {
-    func generateDPoPProof(htm: String, htu: String) throws -> String? {
-        "proof \(htm) \(htu)"
-    }
-
-    func computeJKT() throws -> String? {
-        "the-jkt"
-    }
-}
-
 /// The HTTP requests the public methods that start a flow send, and what they decode from the responses.
 /// Expected values come from oidc.md § Pushed Authorization Request and authentication-flow-api-reference.md.
 final class AuthflowPublicAPITests: XCTestCase {
     private var host: String!
     private var authgear: Authgear!
+    private var server: StubServer!
 
     override func setUp() {
         super.setUp()
-        host = "\(UUID().uuidString.lowercased()).authflow.test"
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.protocolClasses = [StubURLProtocol.self]
-        authgear = Authgear(
-            clientId: "client-id",
-            endpoint: "https://\(host!)",
-            tokenStorage: TransientTokenStorage(),
-            uiImplementation: ASWebAuthenticationSessionUIImplementation(),
-            urlSession: URLSession(configuration: configuration),
-            isSSOEnabled: false,
-            preAuthenticatedURLEnabled: false,
-            name: "authflow-public-api-test",
-            app2AppOptions: App2AppOptions(isEnabled: false, authorizationEndpoint: nil),
-            dpopProvider: FakeDPoPProvider()
-        )
+        let test = makeTestAuthgear(clientId: "client-id")
+        authgear = test.authgear
+        server = test.server
+        host = test.server.host
     }
 
     override func tearDown() {
-        StubURLProtocol.unregister(host: host)
+        server.close()
+        server = nil
         authgear = nil
         host = nil
         super.tearDown()
     }
 
-    private func stub(par: StubURLProtocol.Response, create: StubURLProtocol.Response? = nil) {
-        var responses: [String: StubURLProtocol.Response] = [
-            "/.well-known/openid-configuration": .init(status: 200, body: """
-            {"authorization_endpoint": "https://\(host!)/oauth2/authorize", "token_endpoint": "https://\(host!)/oauth2/token",
-             "userinfo_endpoint": "https://\(host!)/oauth2/userinfo", "revocation_endpoint": "https://\(host!)/oauth2/revoke",
-             "end_session_endpoint": "https://\(host!)/oauth2/end_session"}
-            """),
-            "/oauth2/par": par
-        ]
-        responses["/api/v1/authentication_flows"] = create
-        StubURLProtocol.register(.init(responses: responses), host: host)
+    private func stub(par: StubServer.Response, create: StubServer.Response? = nil) {
+        server.respondWithOpenIDConfiguration()
+        server.respond(to: "POST", "/oauth2/par", with: par)
+        if let create = create {
+            server.respond(to: "POST", "/api/v1/authentication_flows", with: create)
+        }
     }
 
     /// The requests sent to the API, without the discovery document the SDK reads first.
-    private func apiRequests() -> [StubURLProtocol.Request] {
-        StubURLProtocol.requests(host: host).filter { $0.url.path != "/.well-known/openid-configuration" }
-    }
-
-    /// A form decoded with Go's url.ParseQuery rules: + is a space.
-    private func serverForm(_ data: Data) -> [String: String] {
-        var result = [String: String]()
-        for pair in String(data: data, encoding: .utf8)!.split(separator: "&") {
-            let parts = pair.split(separator: "=", maxSplits: 1).map {
-                String($0).replacingOccurrences(of: "+", with: " ").removingPercentEncoding ?? String($0)
-            }
-            XCTAssertNil(result[parts[0]], "\(parts[0]) is sent twice")
-            result[parts[0]] = parts.count > 1 ? parts[1] : ""
-        }
-        return result
+    private func apiRequests() -> [StubServer.Request] {
+        server.requests.filter { $0.url.path != "/.well-known/openid-configuration" }
     }
 
     func testLogin() async throws {
