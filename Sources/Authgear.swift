@@ -377,7 +377,7 @@ public class Authgear {
     var defaultResource: String?
     var defaultScopes: [String]?
 
-    public init(
+    public convenience init(
         clientId: String,
         endpoint: String,
         tokenStorage: TokenStorage = PersistentTokenStorage(),
@@ -391,6 +391,34 @@ public class Authgear {
             authorizationEndpoint: nil
         )
     ) {
+        self.init(
+            clientId: clientId,
+            endpoint: endpoint,
+            tokenStorage: tokenStorage,
+            uiImplementation: uiImplementation,
+            urlSession: urlSession,
+            isSSOEnabled: isSSOEnabled,
+            preAuthenticatedURLEnabled: preAuthenticatedURLEnabled,
+            name: name,
+            app2AppOptions: app2AppOptions,
+            dpopProvider: nil
+        )
+    }
+
+    /// - Parameter dpopProvider: Replaces the provider that keeps its key in the keychain, for tests,
+    ///   which have no keychain. nil uses that provider.
+    init(
+        clientId: String,
+        endpoint: String,
+        tokenStorage: TokenStorage,
+        uiImplementation: UIImplementation,
+        urlSession: URLSession,
+        isSSOEnabled: Bool,
+        preAuthenticatedURLEnabled: Bool,
+        name: String?,
+        app2AppOptions: App2AppOptions,
+        dpopProvider: DPoPProvider?
+    ) {
         self.clientId = clientId
         self.name = name ?? "default"
         self.tokenStorage = tokenStorage
@@ -399,7 +427,7 @@ public class Authgear {
         self.storage = PersistentContainerStorage()
         self.isSSOEnabled = isSSOEnabled
         self.preAuthenticatedURLEnabled = preAuthenticatedURLEnabled
-        self.dpopProvider = DefaultDPoPProvider(
+        self.dpopProvider = dpopProvider ?? DefaultDPoPProvider(
             namespace: self.name,
             sharedStorage: self.sharedStorage
         )
