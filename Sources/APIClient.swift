@@ -178,6 +178,18 @@ struct OIDCAuthenticationRequest {
 
         return queryItems
     }
+
+    func toURL(authorizationEndpoint: URL, clientID: String, verifier: CodeVerifier?) -> URL {
+        var urlComponents = URLComponents(
+            url: authorizationEndpoint,
+            resolvingAgainstBaseURL: false
+        )!
+        // URLComponents leaves + and ; as is, but the server reads + as a space and drops a pair with ;.
+        urlComponents.percentEncodedQueryItems = toQueryItems(clientID: clientID, verifier: verifier).map {
+            URLQueryItem(name: $0.name.encodeAsQueryComponent()!, value: $0.value?.encodeAsQueryComponent()!)
+        }
+        return urlComponents.url!
+    }
 }
 
 struct OIDCTokenResponse: Decodable {
@@ -624,10 +636,7 @@ class DefaultAuthAPIClient: AuthAPIClient {
                     queryParams["resource"] = resource
                 }
 
-                var urlComponents = URLComponents()
-                urlComponents.queryParams = queryParams
-
-                let body = urlComponents.query?.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)?.data(using: .utf8)
+                let body = queryParams.encodeAsFormBody()
 
                 var urlRequest = URLRequest(url: config.tokenEndpoint)
                 if let accessToken = accessToken {
@@ -662,10 +671,7 @@ class DefaultAuthAPIClient: AuthAPIClient {
                 queryParams["grant_type"] = GrantType.biometric.rawValue
                 queryParams["jwt"] = jwt
 
-                var urlComponents = URLComponents()
-                urlComponents.queryParams = queryParams
-
-                let body = urlComponents.query?.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)?.data(using: .utf8)
+                let body = queryParams.encodeAsFormBody()
 
                 var urlRequest = URLRequest(url: config.tokenEndpoint)
                 urlRequest.httpMethod = "POST"
@@ -712,10 +718,7 @@ class DefaultAuthAPIClient: AuthAPIClient {
         fetchOIDCConfiguration { [weak self] result in
             switch result {
             case let .success(config):
-                var urlComponents = URLComponents()
-                urlComponents.queryParams = ["token": refreshToken]
-
-                let body = urlComponents.query?.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)?.data(using: .utf8)
+                let body = ["token": refreshToken].encodeAsFormBody()
 
                 var urlRequest = URLRequest(url: config.revocationEndpoint)
                 urlRequest.httpMethod = "POST"
@@ -777,13 +780,11 @@ class DefaultAuthAPIClient: AuthAPIClient {
     }
 
     func requestWechatAuthCallback(code: String, state: String, handler: @escaping (Result<Void, Error>) -> Void) {
-        let queryItems = [
-            URLQueryItem(name: "code", value: code),
-            URLQueryItem(name: "state", value: state),
-            URLQueryItem(name: "x_platform", value: "ios")
-        ]
-        var urlComponents = URLComponents()
-        urlComponents.queryItems = queryItems
+        let body = [
+            "code": code,
+            "state": state,
+            "x_platform": "ios"
+        ].encodeAsFormBody()
 
         makeAuthgearURL(path: "/sso/wechat/callback") { result in
             switch result {
@@ -796,7 +797,7 @@ class DefaultAuthAPIClient: AuthAPIClient {
                     "application/x-www-form-urlencoded",
                     forHTTPHeaderField: "content-type"
                 )
-                urlRequest.httpBody = urlComponents.query?.data(using: .utf8)
+                urlRequest.httpBody = body
                 authgearFetch(urlSession: self.urlSession, request: urlRequest, handler: { result in
                     handler(result.map { _ in () })
                 })
