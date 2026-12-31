@@ -11,7 +11,8 @@ on:
       - "!gh-pages"
 
 jobs:
-  gh-pages:
+  # A vulnerable gem fails this job only, so it does not hide the result of the checks.
+  audit:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -20,14 +21,31 @@ jobs:
           # runs 'bundle install' and caches installed gems automatically
           bundler-cache: true
       - run: make ruby-audit
+  checks:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - id: ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          # runs 'bundle install' and caches installed gems automatically
+          bundler-cache: true
       # make vendor downloads the swiftformat version pinned in tools/Makefile.
-      - run: make vendor
-      - run: make format
-      - run: sudo xcode-select -s /Applications/Xcode_26.0.app/Contents/Developer
-      - run: make spm-build
-      - run: make xcframework
-      - run: make test
-      - run: make docs
+      - id: vendor
+        run: make vendor
+      - id: xcode
+        run: sudo xcode-select -s /Applications/Xcode_26.0.app/Contents/Developer
+      # Each check runs even if another check failed, once the setup it needs succeeded.
+      - if: ${{ !cancelled() && steps.vendor.outcome == 'success' }}
+        run: make format
+      - if: ${{ !cancelled() && steps.xcode.outcome == 'success' }}
+        run: make spm-build
+      - if: ${{ !cancelled() && steps.ruby.outcome == 'success' && steps.xcode.outcome == 'success' }}
+        run: make xcframework
+      - if: ${{ !cancelled() && steps.ruby.outcome == 'success' && steps.xcode.outcome == 'success' }}
+        run: make test
+      - if: ${{ !cancelled() && steps.ruby.outcome == 'success' && steps.xcode.outcome == 'success' }}
+        run: make docs
       - name: Deploy docs to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         if: ${{ github.repository == 'authgear/authgear-sdk-ios' && github.ref == 'refs/heads/main' }}
@@ -43,7 +61,6 @@ jobs:
       with:
         # runs 'bundle install' and caches installed gems automatically
         bundler-cache: true
-    - run: make ruby-audit
     - run: sudo xcode-select -s /Applications/Xcode_26.0.app/Contents/Developer
     - uses: authgear/gh-actions-install-apple-certificate-and-provisioning-profile@v1
       with:

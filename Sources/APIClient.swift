@@ -178,6 +178,18 @@ struct OIDCAuthenticationRequest {
 
         return queryItems
     }
+
+    func toURL(authorizationEndpoint: URL, clientID: String, verifier: CodeVerifier?) -> URL {
+        var urlComponents = URLComponents(
+            url: authorizationEndpoint,
+            resolvingAgainstBaseURL: false
+        )!
+        // URLComponents leaves + and ; as is, but the server reads + as a space and drops a pair with ;.
+        urlComponents.percentEncodedQueryItems = toQueryItems(clientID: clientID, verifier: verifier).map {
+            URLQueryItem(name: $0.name.encodeAsQueryComponent()!, value: $0.value?.encodeAsQueryComponent()!)
+        }
+        return urlComponents.url!
+    }
 }
 
 struct OIDCTokenResponse: Decodable {
@@ -267,6 +279,14 @@ protocol AuthAPIClient: AnyObject {
         state: String,
         handler: @escaping (Result<Void, Error>) -> Void
     )
+    func requestPushedAuthorization(body: [String: String]) async throws -> PushedAuthorizationResponse
+    /// POSTs a JSON body to an Authentication Flow API path, and returns the response body.
+    func requestAuthflow(path: String, body: Data) async throws -> Data
+}
+
+struct PushedAuthorizationResponse: Decodable {
+    let requestUri: String
+    let expiresIn: Int
 }
 
 extension AuthAPIClient {
@@ -411,6 +431,110 @@ extension AuthAPIClient {
     }
 }
 
+/// The form body of a token request, as the server reads it. A nil parameter is not sent.
+func buildOIDCTokenRequestBody(
+    grantType: GrantType,
+    clientId: String,
+    deviceInfo: DeviceInfoRoot?,
+    redirectURI: String?,
+    code: String?,
+    codeVerifier: String?,
+    codeChallenge: String?,
+    codeChallengeMethod: String?,
+    refreshToken: String?,
+    jwt: String?,
+    xApp2AppDeviceKeyJwt: String?,
+    scope: [String]?,
+    requestedTokenType: RequestedTokenType?,
+    subjectTokenType: SubjectTokenType?,
+    subjectToken: String?,
+    actorTokenType: ActorTokenType?,
+    actorToken: String?,
+    audience: String?,
+    deviceSecret: String?,
+    resource: String?
+) -> [String: String] {
+    var queryParams = [String: String]()
+    queryParams["client_id"] = clientId
+    queryParams["grant_type"] = grantType.rawValue
+
+    if let deviceInfo = deviceInfo {
+        let deviceInfoJSON = try! JSONEncoder().encode(deviceInfo)
+        let xDeviceInfo = deviceInfoJSON.base64urlEncodedString()
+        queryParams["x_device_info"] = xDeviceInfo
+    }
+
+    if let code = code {
+        queryParams["code"] = code
+    }
+
+    if let redirectURI = redirectURI {
+        queryParams["redirect_uri"] = redirectURI
+    }
+
+    if let codeVerifier = codeVerifier {
+        queryParams["code_verifier"] = codeVerifier
+    }
+
+    if let codeChallenge = codeChallenge {
+        queryParams["code_challenge"] = codeChallenge
+    }
+
+    if let codeChallengeMethod = codeChallengeMethod {
+        queryParams["code_challenge_method"] = codeChallengeMethod
+    }
+
+    if let refreshToken = refreshToken {
+        queryParams["refresh_token"] = refreshToken
+    }
+
+    if let jwt = jwt {
+        queryParams["jwt"] = jwt
+    }
+
+    if let xApp2AppDeviceKeyJwt = xApp2AppDeviceKeyJwt {
+        queryParams["x_app2app_device_key_jwt"] = xApp2AppDeviceKeyJwt
+    }
+
+    if let scope = scope {
+        queryParams["scope"] = scope.joined(separator: " ")
+    }
+
+    if let requestedTokenType = requestedTokenType {
+        queryParams["requested_token_type"] = requestedTokenType.rawValue
+    }
+
+    if let subjectToken = subjectToken {
+        queryParams["subject_token"] = subjectToken
+    }
+
+    if let subjectTokenType = subjectTokenType {
+        queryParams["subject_token_type"] = subjectTokenType.rawValue
+    }
+
+    if let actorToken = actorToken {
+        queryParams["actor_token"] = actorToken
+    }
+
+    if let actorTokenType = actorTokenType {
+        queryParams["actor_token_type"] = actorTokenType.rawValue
+    }
+
+    if let audience = audience {
+        queryParams["audience"] = audience
+    }
+
+    if let deviceSecret = deviceSecret {
+        queryParams["device_secret"] = deviceSecret
+    }
+
+    if let resource = resource {
+        queryParams["resource"] = resource
+    }
+
+    return queryParams
+}
+
 func authgearFetch(
     urlSession: URLSession,
     request: URLRequest,
@@ -478,6 +602,25 @@ class DefaultAuthAPIClient: AuthAPIClient {
         keyDecodingStrategy: JSONDecoder.KeyDecodingStrategy = .convertFromSnakeCase,
         handler: @escaping (Result<T, Error>) -> Void
     ) {
+        fetchData(request: request) { result in
+            handler(result.flatMap { data -> Result<T, Error> in
+                do {
+                    let decorder = JSONDecoder()
+                    decorder.keyDecodingStrategy = keyDecodingStrategy
+                    let response = try decorder.decode(T.self, from: data)
+                    return .success(response)
+                } catch {
+                    return .failure(wrapError(error: error))
+                }
+            })
+        }
+    }
+
+    /// Sends the request with a DPoP proof, and returns the body of a 2xx response without decoding it.
+    func fetchData(
+        request: URLRequest,
+        handler: @escaping (Result<Data, Error>) -> Void
+    ) {
         var r = request
         do {
             if let dpopProof = try self.dpopProvider.generateDPoPProof(
@@ -491,16 +634,56 @@ class DefaultAuthAPIClient: AuthAPIClient {
             return
         }
         authgearFetch(urlSession: self.urlSession, request: r) { result in
-            handler(result.flatMap { (data, _) -> Result<T, Error> in
-                do {
-                    let decorder = JSONDecoder()
-                    decorder.keyDecodingStrategy = keyDecodingStrategy
-                    let response = try decorder.decode(T.self, from: data!)
-                    return .success(response)
-                } catch {
-                    return .failure(wrapError(error: error))
+            handler(result.map { data, _ in data ?? Data() })
+        }
+    }
+
+    func requestPushedAuthorization(body: [String: String]) async throws -> PushedAuthorizationResponse {
+        // Not in the discovery document.
+        let url = try await makeAuthgearURL(path: "/oauth2/par")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "content-type")
+        request.httpBody = body.encodeAsFormBody()
+        // A flow keeps no cookie, so that nothing is remembered on the device between flows.
+        request.httpShouldHandleCookies = false
+        return try await withCheckedThrowingContinuation { continuation in
+            onRequestQueue {
+                self.fetch(request: request) { (result: Result<PushedAuthorizationResponse, Error>) in
+                    continuation.resume(with: result)
                 }
-            })
+            }
+        }
+    }
+
+    func requestAuthflow(path: String, body: Data) async throws -> Data {
+        let url = try await makeAuthgearURL(path: path)
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "content-type")
+        request.httpBody = body
+        request.httpShouldHandleCookies = false
+        return try await withCheckedThrowingContinuation { continuation in
+            onRequestQueue {
+                self.fetchData(request: request) { result in
+                    continuation.resume(with: result)
+                }
+            }
+        }
+    }
+
+    /// Starts a request off the caller's thread: fetch makes the DPoP proof with the keychain, which blocks.
+    private func onRequestQueue(_ body: @escaping () -> Void) {
+        DispatchQueue.global(qos: .userInitiated).async(execute: body)
+    }
+
+    private func makeAuthgearURL(path: String) async throws -> URL {
+        try await withCheckedThrowingContinuation { continuation in
+            onRequestQueue {
+                self.makeAuthgearURL(path: path) { result in
+                    continuation.resume(with: result)
+                }
+            }
         }
     }
 
@@ -546,88 +729,28 @@ class DefaultAuthAPIClient: AuthAPIClient {
         fetchOIDCConfiguration { [weak self] result in
             switch result {
             case let .success(config):
-                var queryParams = [String: String]()
-                queryParams["client_id"] = clientId
-                queryParams["grant_type"] = grantType.rawValue
-
-                if let deviceInfo = deviceInfo {
-                    let deviceInfoJSON = try! JSONEncoder().encode(deviceInfo)
-                    let xDeviceInfo = deviceInfoJSON.base64urlEncodedString()
-                    queryParams["x_device_info"] = xDeviceInfo
-                }
-
-                if let code = code {
-                    queryParams["code"] = code
-                }
-
-                if let redirectURI = redirectURI {
-                    queryParams["redirect_uri"] = redirectURI
-                }
-
-                if let codeVerifier = codeVerifier {
-                    queryParams["code_verifier"] = codeVerifier
-                }
-
-                if let codeChallenge = codeChallenge {
-                    queryParams["code_challenge"] = codeChallenge
-                }
-
-                if let codeChallengeMethod = codeChallengeMethod {
-                    queryParams["code_challenge_method"] = codeChallengeMethod
-                }
-
-                if let refreshToken = refreshToken {
-                    queryParams["refresh_token"] = refreshToken
-                }
-
-                if let jwt = jwt {
-                    queryParams["jwt"] = jwt
-                }
-
-                if let xApp2AppDeviceKeyJwt = xApp2AppDeviceKeyJwt {
-                    queryParams["x_app2app_device_key_jwt"] = xApp2AppDeviceKeyJwt
-                }
-
-                if let scope = scope {
-                    queryParams["scope"] = scope.joined(separator: " ")
-                }
-
-                if let requestedTokenType = requestedTokenType {
-                    queryParams["requested_token_type"] = requestedTokenType.rawValue
-                }
-
-                if let subjectToken = subjectToken {
-                    queryParams["subject_token"] = subjectToken
-                }
-
-                if let subjectTokenType = subjectTokenType {
-                    queryParams["subject_token_type"] = subjectTokenType.rawValue
-                }
-
-                if let actorToken = actorToken {
-                    queryParams["actor_token"] = actorToken
-                }
-
-                if let actorTokenType = actorTokenType {
-                    queryParams["actor_token_type"] = actorTokenType.rawValue
-                }
-
-                if let audience = audience {
-                    queryParams["audience"] = audience
-                }
-
-                if let deviceSecret = deviceSecret {
-                    queryParams["device_secret"] = deviceSecret
-                }
-
-                if let resource = resource {
-                    queryParams["resource"] = resource
-                }
-
-                var urlComponents = URLComponents()
-                urlComponents.queryParams = queryParams
-
-                let body = urlComponents.query?.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)?.data(using: .utf8)
+                let body = buildOIDCTokenRequestBody(
+                    grantType: grantType,
+                    clientId: clientId,
+                    deviceInfo: deviceInfo,
+                    redirectURI: redirectURI,
+                    code: code,
+                    codeVerifier: codeVerifier,
+                    codeChallenge: codeChallenge,
+                    codeChallengeMethod: codeChallengeMethod,
+                    refreshToken: refreshToken,
+                    jwt: jwt,
+                    xApp2AppDeviceKeyJwt: xApp2AppDeviceKeyJwt,
+                    scope: scope,
+                    requestedTokenType: requestedTokenType,
+                    subjectTokenType: subjectTokenType,
+                    subjectToken: subjectToken,
+                    actorTokenType: actorTokenType,
+                    actorToken: actorToken,
+                    audience: audience,
+                    deviceSecret: deviceSecret,
+                    resource: resource
+                ).encodeAsFormBody()
 
                 var urlRequest = URLRequest(url: config.tokenEndpoint)
                 if let accessToken = accessToken {
@@ -662,10 +785,7 @@ class DefaultAuthAPIClient: AuthAPIClient {
                 queryParams["grant_type"] = GrantType.biometric.rawValue
                 queryParams["jwt"] = jwt
 
-                var urlComponents = URLComponents()
-                urlComponents.queryParams = queryParams
-
-                let body = urlComponents.query?.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)?.data(using: .utf8)
+                let body = queryParams.encodeAsFormBody()
 
                 var urlRequest = URLRequest(url: config.tokenEndpoint)
                 urlRequest.httpMethod = "POST"
@@ -712,10 +832,7 @@ class DefaultAuthAPIClient: AuthAPIClient {
         fetchOIDCConfiguration { [weak self] result in
             switch result {
             case let .success(config):
-                var urlComponents = URLComponents()
-                urlComponents.queryParams = ["token": refreshToken]
-
-                let body = urlComponents.query?.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)?.data(using: .utf8)
+                let body = ["token": refreshToken].encodeAsFormBody()
 
                 var urlRequest = URLRequest(url: config.revocationEndpoint)
                 urlRequest.httpMethod = "POST"
@@ -777,13 +894,11 @@ class DefaultAuthAPIClient: AuthAPIClient {
     }
 
     func requestWechatAuthCallback(code: String, state: String, handler: @escaping (Result<Void, Error>) -> Void) {
-        let queryItems = [
-            URLQueryItem(name: "code", value: code),
-            URLQueryItem(name: "state", value: state),
-            URLQueryItem(name: "x_platform", value: "ios")
-        ]
-        var urlComponents = URLComponents()
-        urlComponents.queryItems = queryItems
+        let body = [
+            "code": code,
+            "state": state,
+            "x_platform": "ios"
+        ].encodeAsFormBody()
 
         makeAuthgearURL(path: "/sso/wechat/callback") { result in
             switch result {
@@ -796,7 +911,7 @@ class DefaultAuthAPIClient: AuthAPIClient {
                     "application/x-www-form-urlencoded",
                     forHTTPHeaderField: "content-type"
                 )
-                urlRequest.httpBody = urlComponents.query?.data(using: .utf8)
+                urlRequest.httpBody = body
                 authgearFetch(urlSession: self.urlSession, request: urlRequest, handler: { result in
                     handler(result.map { _ in () })
                 })

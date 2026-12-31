@@ -279,6 +279,12 @@ struct ActionButtonList: View {
                 }.disabled(!configured || loggedIn)
 
                 Button(action: {
+                    self.app.isNativeAuthPresented = true
+                }) {
+                    ActionButton(text: "Authenticate Natively")
+                }.disabled(!configured)
+
+                Button(action: {
                     self.app.authenticateApp2App()
                 }) {
                     ActionButton(text: "Authenticate App2App")
@@ -498,6 +504,9 @@ struct ContentView: View {
         }
         .padding(.top) // avoid overlap with status bar
         .keyboardAvoider()
+        .sheet(isPresented: $app.isNativeAuthPresented) {
+            NativeAuthView().environmentObject(app)
+        }
     }
 }
 
