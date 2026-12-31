@@ -191,6 +191,13 @@
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
+      "line": 22,
+      "symbol": "Authgear",
+      "symbol_kind": "source.lang.swift.decl.extension",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
       "line": 119,
       "symbol": "Authgear",
       "symbol_kind": "source.lang.swift.decl.extension",
@@ -646,210 +653,210 @@
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 314,
+      "line": 316,
       "symbol": "Authgear.isSSOEnabled",
       "symbol_kind": "source.lang.swift.decl.var.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 319,
+      "line": 321,
       "symbol": "Authgear.preAuthenticatedURLEnabled",
       "symbol_kind": "source.lang.swift.decl.var.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 323,
+      "line": 325,
       "symbol": "Authgear.accessToken",
       "symbol_kind": "source.lang.swift.decl.var.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 329,
+      "line": 331,
       "symbol": "Authgear.idTokenHint",
       "symbol_kind": "source.lang.swift.decl.var.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 333,
+      "line": 335,
       "symbol": "Authgear.canReauthenticate",
       "symbol_kind": "source.lang.swift.decl.var.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 346,
+      "line": 348,
       "symbol": "Authgear.authTime",
       "symbol_kind": "source.lang.swift.decl.var.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 370,
+      "line": 372,
       "symbol": "Authgear.sessionState",
       "symbol_kind": "source.lang.swift.decl.var.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 372,
+      "line": 374,
       "symbol": "Authgear.delegate",
       "symbol_kind": "source.lang.swift.decl.var.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 378,
+      "line": 380,
       "symbol": "Authgear.init(clientId:endpoint:tokenStorage:uiImplementation:urlSession:isSSOEnabled:preAuthenticatedURLEnabled:name:app2AppOptions:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 791,
+      "line": 842,
       "symbol": "Authgear.application(_:continue:restorationHandler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 800,
+      "line": 851,
       "symbol": "Authgear.scene(_:continue:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1076,
+      "line": 1152,
       "symbol": "Authgear.logout(force:redirectURI:handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1201,
+      "line": 1277,
       "symbol": "Authgear.openURL(path:uiLocales:colorScheme:wechatRedirectURI:handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1245,
+      "line": 1321,
       "symbol": "Authgear.open(page:uiLocales:colorScheme:wechatRedirectURI:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1383,
+      "line": 1459,
       "symbol": "Authgear.changePassword(uiLocales:colorScheme:wechatRedirectURI:redirectURI:handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1400,
+      "line": 1476,
       "symbol": "Authgear.deleteAccount(uiLocales:colorScheme:wechatRedirectURI:redirectURI:handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1497,
+      "line": 1573,
       "symbol": "Authgear.refreshAccessTokenIfNeeded(handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1516,
+      "line": 1593,
       "symbol": "Authgear.clearSessionState(handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1522,
+      "line": 1599,
       "symbol": "Authgear.fetchUserInfo(handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1539,
+      "line": 1616,
       "symbol": "Authgear.refreshIDToken(handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1602,
+      "line": 1679,
       "symbol": "Authgear.wechatAuthCallback(code:state:handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1618,
+      "line": 1695,
       "symbol": "Authgear.checkBiometricSupported(policy:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1631,
+      "line": 1708,
       "symbol": "Authgear.isBiometricEnabled()",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1640,
+      "line": 1717,
       "symbol": "Authgear.disableBiometric()",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1649,
+      "line": 1726,
       "symbol": "Authgear.enableBiometric(localizedReason:policy:constraint:localizedCancelTitle:handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1794,
+      "line": 1871,
       "symbol": "Authgear.startApp2AppAuthentication(options:handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1835,
+      "line": 1912,
       "symbol": "Authgear.parseApp2AppAuthenticationRequest(userActivity:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1851,
+      "line": 1928,
       "symbol": "Authgear.approveApp2AppAuthenticationRequest(request:handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1866,
+      "line": 1943,
       "symbol": "Authgear.rejectApp2AppAuthenticationRequest(request:reason:handler:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
     },
     {
       "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/Authgear.swift",
-      "line": 1882,
+      "line": 1959,
       "symbol": "Authgear.handleApp2AppAuthenticationResult(userActivity:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
       "warning": "undocumented"
@@ -1496,6 +1503,1791 @@
       "line": 14,
       "symbol": "App2AppOptions.init(isEnabled:authorizationEndpoint:)",
       "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 42,
+      "symbol": "Authflow.login(name:uiLocales:resource:scopes:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 51,
+      "symbol": "Authflow.signup(name:uiLocales:resource:scopes:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 61,
+      "symbol": "Authflow.signupLogin(name:uiLocales:resource:scopes:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 72,
+      "symbol": "Authflow.reauth(name:uiLocales:resource:scopes:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 83,
+      "symbol": "Authflow.promote(name:uiLocales:resource:scopes:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 99,
+      "symbol": "Authflow.accountRecovery(name:uiLocales:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 114,
+      "symbol": "Authflow.accountRecoveryWithLink(_:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 128,
+      "symbol": "Authflow.inspectLoginLink(_:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 138,
+      "symbol": "Authflow.approveLoginLink(_:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 149,
+      "symbol": "Authflow.finishLogin(_:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 158,
+      "symbol": "Authflow.finishSignup(_:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 167,
+      "symbol": "Authflow.finishSignupLogin(_:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 176,
+      "symbol": "Authflow.finishReauth(_:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/Authflow.swift",
+      "line": 185,
+      "symbol": "Authflow.finishPromote(_:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowAction.swift",
+      "line": 5,
+      "symbol": "AuthflowAction.type",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowAction.swift",
+      "line": 10,
+      "symbol": "AuthflowAction.data",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 8,
+      "symbol": "AuthflowData.identificationData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 9,
+      "symbol": "AuthflowData.authenticationData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 10,
+      "symbol": "AuthflowData.oauthData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 11,
+      "symbol": "AuthflowData.accountLinkingIdentificationData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 12,
+      "symbol": "AuthflowData.createAuthenticatorData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 13,
+      "symbol": "AuthflowData.viewRecoveryCodeData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 14,
+      "symbol": "AuthflowData.fillFormData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 15,
+      "symbol": "AuthflowData.selectOOBOTPChannelsData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 16,
+      "symbol": "AuthflowData.verifyOOBOTPData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 17,
+      "symbol": "AuthflowData.createPasskeyData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 18,
+      "symbol": "AuthflowData.createTOTPData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 19,
+      "symbol": "AuthflowData.newPasswordData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 20,
+      "symbol": "AuthflowData.accountRecoveryIdentificationData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 21,
+      "symbol": "AuthflowData.accountRecoverySelectDestinationData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 22,
+      "symbol": "AuthflowData.accountRecoveryVerifyCodeData(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 23,
+      "symbol": "AuthflowData.finished(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 26,
+      "symbol": "AuthflowData.unknown(type:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 86,
+      "symbol": "AuthflowIdentificationData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 87,
+      "symbol": "AuthflowIdentificationData.options",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 99,
+      "symbol": "AuthflowAuthenticationData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 100,
+      "symbol": "AuthflowAuthenticationData.options",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 101,
+      "symbol": "AuthflowAuthenticationData.deviceTokenEnabled",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 116,
+      "symbol": "AuthflowOAuthData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 117,
+      "symbol": "AuthflowOAuthData.oauthProviderAlias",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 118,
+      "symbol": "AuthflowOAuthData.oauthProviderType",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 119,
+      "symbol": "AuthflowOAuthData.oauthAuthorizationURL",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 120,
+      "symbol": "AuthflowOAuthData.wechatAppType",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 121,
+      "symbol": "AuthflowOAuthData.providerStatus",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 142,
+      "symbol": "AuthflowAccountLinkingIdentificationData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 143,
+      "symbol": "AuthflowAccountLinkingIdentificationData.options",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 155,
+      "symbol": "AuthflowCreateAuthenticatorData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 156,
+      "symbol": "AuthflowCreateAuthenticatorData.options",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 168,
+      "symbol": "AuthflowViewRecoveryCodeData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 169,
+      "symbol": "AuthflowViewRecoveryCodeData.recoveryCodes",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 181,
+      "symbol": "AuthflowFillFormData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 182,
+      "symbol": "AuthflowFillFormData.form",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 189,
+      "symbol": "AuthflowSelectOOBOTPChannelsData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 190,
+      "symbol": "AuthflowSelectOOBOTPChannelsData.channels",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 191,
+      "symbol": "AuthflowSelectOOBOTPChannelsData.maskedClaimValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 205,
+      "symbol": "AuthflowVerifyOOBOTPData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 206,
+      "symbol": "AuthflowVerifyOOBOTPData.channel",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 207,
+      "symbol": "AuthflowVerifyOOBOTPData.otpForm",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 208,
+      "symbol": "AuthflowVerifyOOBOTPData.websocketURL",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 209,
+      "symbol": "AuthflowVerifyOOBOTPData.maskedClaimValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 210,
+      "symbol": "AuthflowVerifyOOBOTPData.codeLength",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 215,
+      "symbol": "AuthflowVerifyOOBOTPData.failedAttemptRateLimitExceeded",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 216,
+      "symbol": "AuthflowVerifyOOBOTPData.deliveryStatus",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 217,
+      "symbol": "AuthflowVerifyOOBOTPData.deliveryError",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 249,
+      "symbol": "AuthflowCreatePasskeyData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 252,
+      "symbol": "AuthflowCreatePasskeyData.allowDoNotAskAgain",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 266,
+      "symbol": "AuthflowCreateTOTPData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 267,
+      "symbol": "AuthflowCreateTOTPData.secret",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 268,
+      "symbol": "AuthflowCreateTOTPData.otpauthURI",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 278,
+      "symbol": "AuthflowNewPasswordData.passwordPolicy",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 291,
+      "symbol": "AuthflowAccountRecoveryIdentificationData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 292,
+      "symbol": "AuthflowAccountRecoveryIdentificationData.options",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 304,
+      "symbol": "AuthflowAccountRecoverySelectDestinationData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 305,
+      "symbol": "AuthflowAccountRecoverySelectDestinationData.options",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 317,
+      "symbol": "AuthflowAccountRecoveryVerifyCodeData",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 318,
+      "symbol": "AuthflowAccountRecoveryVerifyCodeData.maskedDisplayName",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 319,
+      "symbol": "AuthflowAccountRecoveryVerifyCodeData.channel",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 320,
+      "symbol": "AuthflowAccountRecoveryVerifyCodeData.otpForm",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 321,
+      "symbol": "AuthflowAccountRecoveryVerifyCodeData.codeLength",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 324,
+      "symbol": "AuthflowAccountRecoveryVerifyCodeData.failedAttemptRateLimitExceeded",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 349,
+      "symbol": "AuthflowFinishedData.finishRedirectURI",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 359,
+      "symbol": "AuthflowIdentificationOption",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 360,
+      "symbol": "AuthflowIdentificationOption.identification",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 361,
+      "symbol": "AuthflowIdentificationOption.botProtection",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 362,
+      "symbol": "AuthflowIdentificationOption.oauthProviderType",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 363,
+      "symbol": "AuthflowIdentificationOption.oauthProviderAlias",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 364,
+      "symbol": "AuthflowIdentificationOption.wechatAppType",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 365,
+      "symbol": "AuthflowIdentificationOption.providerStatus",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 368,
+      "symbol": "AuthflowIdentificationOption.serverName",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 369,
+      "symbol": "AuthflowIdentificationOption.displayName",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 370,
+      "symbol": "AuthflowIdentificationOption.userID",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 371,
+      "symbol": "AuthflowIdentificationOption.form",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 405,
+      "symbol": "AuthflowAuthenticationOption",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 406,
+      "symbol": "AuthflowAuthenticationOption.authentication",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 407,
+      "symbol": "AuthflowAuthenticationOption.botProtection",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 408,
+      "symbol": "AuthflowAuthenticationOption.otpForm",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 409,
+      "symbol": "AuthflowAuthenticationOption.maskedDisplayName",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 410,
+      "symbol": "AuthflowAuthenticationOption.channels",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 434,
+      "symbol": "AuthflowCreateAuthenticatorOption",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 435,
+      "symbol": "AuthflowCreateAuthenticatorOption.authentication",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 436,
+      "symbol": "AuthflowCreateAuthenticatorOption.botProtection",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 437,
+      "symbol": "AuthflowCreateAuthenticatorOption.otpForm",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 438,
+      "symbol": "AuthflowCreateAuthenticatorOption.channels",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 439,
+      "symbol": "AuthflowCreateAuthenticatorOption.passwordPolicy",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 463,
+      "symbol": "AuthflowCreateAuthenticatorTarget",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 464,
+      "symbol": "AuthflowCreateAuthenticatorTarget.maskedDisplayName",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 465,
+      "symbol": "AuthflowCreateAuthenticatorTarget.verificationRequired",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 473,
+      "symbol": "AuthflowAccountLinkingOption",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 474,
+      "symbol": "AuthflowAccountLinkingOption.identification",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 475,
+      "symbol": "AuthflowAccountLinkingOption.maskedDisplayName",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 476,
+      "symbol": "AuthflowAccountLinkingOption.action",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 477,
+      "symbol": "AuthflowAccountLinkingOption.botProtection",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 478,
+      "symbol": "AuthflowAccountLinkingOption.oauthProviderType",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 479,
+      "symbol": "AuthflowAccountLinkingOption.oauthProviderAlias",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 480,
+      "symbol": "AuthflowAccountLinkingOption.providerStatus",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 507,
+      "symbol": "AuthflowAccountRecoveryIdentificationOption",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 508,
+      "symbol": "AuthflowAccountRecoveryIdentificationOption.identification",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 509,
+      "symbol": "AuthflowAccountRecoveryIdentificationOption.botProtection",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 517,
+      "symbol": "AuthflowAccountRecoveryDestinationOption",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 518,
+      "symbol": "AuthflowAccountRecoveryDestinationOption.maskedDisplayName",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 519,
+      "symbol": "AuthflowAccountRecoveryDestinationOption.channel",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 520,
+      "symbol": "AuthflowAccountRecoveryDestinationOption.otpForm",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 529,
+      "symbol": "AuthflowBotProtection",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 530,
+      "symbol": "AuthflowBotProtection.enabled",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 531,
+      "symbol": "AuthflowBotProtection.providerType",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 554,
+      "symbol": "AuthflowPasswordPolicy",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 555,
+      "symbol": "AuthflowPasswordPolicy.minimumLength",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 556,
+      "symbol": "AuthflowPasswordPolicy.uppercaseRequired",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 557,
+      "symbol": "AuthflowPasswordPolicy.lowercaseRequired",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 558,
+      "symbol": "AuthflowPasswordPolicy.alphabetRequired",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 559,
+      "symbol": "AuthflowPasswordPolicy.digitRequired",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 560,
+      "symbol": "AuthflowPasswordPolicy.symbolRequired",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 561,
+      "symbol": "AuthflowPasswordPolicy.minimumZxcvbnScore",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 562,
+      "symbol": "AuthflowPasswordPolicy.history",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 563,
+      "symbol": "AuthflowPasswordPolicy.excludedKeywords",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 591,
+      "symbol": "AuthflowPasswordHistory",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 592,
+      "symbol": "AuthflowPasswordHistory.enabled",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 593,
+      "symbol": "AuthflowPasswordHistory.size",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 594,
+      "symbol": "AuthflowPasswordHistory.days",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 610,
+      "symbol": "AuthflowForm",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 611,
+      "symbol": "AuthflowForm.name",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 612,
+      "symbol": "AuthflowForm.fields",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 626,
+      "symbol": "AuthflowFormField",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 627,
+      "symbol": "AuthflowFormField.key",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 628,
+      "symbol": "AuthflowFormField.type",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 629,
+      "symbol": "AuthflowFormField.required",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 634,
+      "symbol": "AuthflowFormField.suggestions",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 635,
+      "symbol": "AuthflowFormField.constraints",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 669,
+      "symbol": "AuthflowFormFieldConstraints",
+      "symbol_kind": "source.lang.swift.decl.struct",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 670,
+      "symbol": "AuthflowFormFieldConstraints.minLength",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 671,
+      "symbol": "AuthflowFormFieldConstraints.maxLength",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 672,
+      "symbol": "AuthflowFormFieldConstraints.allowedCharacters",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 673,
+      "symbol": "AuthflowFormFieldConstraints.pattern",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 674,
+      "symbol": "AuthflowFormFieldConstraints.minimum",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowData.swift",
+      "line": 675,
+      "symbol": "AuthflowFormFieldConstraints.maximum",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 11,
+      "symbol": "AuthflowType.signup",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 12,
+      "symbol": "AuthflowType.promote",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 13,
+      "symbol": "AuthflowType.login",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 14,
+      "symbol": "AuthflowType.signupLogin",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 15,
+      "symbol": "AuthflowType.reauth",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 16,
+      "symbol": "AuthflowType.accountRecovery",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 17,
+      "symbol": "AuthflowType.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 19,
+      "symbol": "AuthflowType.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 58,
+      "symbol": "AuthflowActionType.finished",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 59,
+      "symbol": "AuthflowActionType.identify",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 60,
+      "symbol": "AuthflowActionType.authenticate",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 61,
+      "symbol": "AuthflowActionType.createAuthenticator",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 62,
+      "symbol": "AuthflowActionType.verify",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 63,
+      "symbol": "AuthflowActionType.fillInUserProfile",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 64,
+      "symbol": "AuthflowActionType.fillForm",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 65,
+      "symbol": "AuthflowActionType.viewRecoveryCode",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 66,
+      "symbol": "AuthflowActionType.promptCreatePasskey",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 67,
+      "symbol": "AuthflowActionType.terminateOtherSessions",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 68,
+      "symbol": "AuthflowActionType.checkAccountStatus",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 69,
+      "symbol": "AuthflowActionType.changePassword",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 70,
+      "symbol": "AuthflowActionType.selectDestination",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 71,
+      "symbol": "AuthflowActionType.verifyAccountRecoveryCode",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 72,
+      "symbol": "AuthflowActionType.resetPassword",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 73,
+      "symbol": "AuthflowActionType.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 75,
+      "symbol": "AuthflowActionType.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 132,
+      "symbol": "AuthflowIdentification.email",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 133,
+      "symbol": "AuthflowIdentification.phone",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 134,
+      "symbol": "AuthflowIdentification.username",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 135,
+      "symbol": "AuthflowIdentification.oauth",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 136,
+      "symbol": "AuthflowIdentification.passkey",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 137,
+      "symbol": "AuthflowIdentification.idToken",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 138,
+      "symbol": "AuthflowIdentification.ldap",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 139,
+      "symbol": "AuthflowIdentification.selectAccount",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 140,
+      "symbol": "AuthflowIdentification.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 142,
+      "symbol": "AuthflowIdentification.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 185,
+      "symbol": "AuthflowAuthentication.primaryPassword",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 186,
+      "symbol": "AuthflowAuthentication.primaryPasskey",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 187,
+      "symbol": "AuthflowAuthentication.primaryOOBOTPEmail",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 188,
+      "symbol": "AuthflowAuthentication.primaryOOBOTPSMS",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 189,
+      "symbol": "AuthflowAuthentication.secondaryPassword",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 190,
+      "symbol": "AuthflowAuthentication.secondaryTOTP",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 191,
+      "symbol": "AuthflowAuthentication.secondaryOOBOTPEmail",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 192,
+      "symbol": "AuthflowAuthentication.secondaryOOBOTPSMS",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 193,
+      "symbol": "AuthflowAuthentication.recoveryCode",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 194,
+      "symbol": "AuthflowAuthentication.deviceToken",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 195,
+      "symbol": "AuthflowAuthentication.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 197,
+      "symbol": "AuthflowAuthentication.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 244,
+      "symbol": "AuthflowOTPForm.code",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 245,
+      "symbol": "AuthflowOTPForm.link",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 246,
+      "symbol": "AuthflowOTPForm.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 248,
+      "symbol": "AuthflowOTPForm.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 279,
+      "symbol": "AuthflowOOBChannel.sms",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 280,
+      "symbol": "AuthflowOOBChannel.email",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 281,
+      "symbol": "AuthflowOOBChannel.whatsapp",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 282,
+      "symbol": "AuthflowOOBChannel.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 284,
+      "symbol": "AuthflowOOBChannel.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 317,
+      "symbol": "AuthflowDeliveryStatus.sending",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 318,
+      "symbol": "AuthflowDeliveryStatus.failed",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 319,
+      "symbol": "AuthflowDeliveryStatus.sent",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 320,
+      "symbol": "AuthflowDeliveryStatus.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 322,
+      "symbol": "AuthflowDeliveryStatus.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 355,
+      "symbol": "AuthflowOAuthProviderStatus.active",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 356,
+      "symbol": "AuthflowOAuthProviderStatus.missingCredentials",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 357,
+      "symbol": "AuthflowOAuthProviderStatus.usingDemoCredentials",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 358,
+      "symbol": "AuthflowOAuthProviderStatus.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 360,
+      "symbol": "AuthflowOAuthProviderStatus.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 393,
+      "symbol": "AuthflowBotProtectionProviderType.cloudflare",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 394,
+      "symbol": "AuthflowBotProtectionProviderType.recaptchav2",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 395,
+      "symbol": "AuthflowBotProtectionProviderType.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 397,
+      "symbol": "AuthflowBotProtectionProviderType.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 428,
+      "symbol": "AuthflowAccountLinkingAction.loginAndLink",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 429,
+      "symbol": "AuthflowAccountLinkingAction.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 431,
+      "symbol": "AuthflowAccountLinkingAction.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 460,
+      "symbol": "AuthflowForceChangePasswordReason.policy",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 461,
+      "symbol": "AuthflowForceChangePasswordReason.expiry",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 462,
+      "symbol": "AuthflowForceChangePasswordReason.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 464,
+      "symbol": "AuthflowForceChangePasswordReason.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 495,
+      "symbol": "AuthflowFormFieldType.string",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 496,
+      "symbol": "AuthflowFormFieldType.integer",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 497,
+      "symbol": "AuthflowFormFieldType.number",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 498,
+      "symbol": "AuthflowFormFieldType.boolean",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 499,
+      "symbol": "AuthflowFormFieldType.enum",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 500,
+      "symbol": "AuthflowFormFieldType.date",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 501,
+      "symbol": "AuthflowFormFieldType.email",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 502,
+      "symbol": "AuthflowFormFieldType.phoneNumber",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 503,
+      "symbol": "AuthflowFormFieldType.url",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 504,
+      "symbol": "AuthflowFormFieldType.countryCode",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 505,
+      "symbol": "AuthflowFormFieldType.timezone",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 506,
+      "symbol": "AuthflowFormFieldType.address",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 507,
+      "symbol": "AuthflowFormFieldType.unknown(_:)",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowEnums.swift",
+      "line": 509,
+      "symbol": "AuthflowFormFieldType.rawValue",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowInput.swift",
+      "line": 14,
+      "symbol": "AuthflowInput.init(_:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowState+Run.swift",
+      "line": 11,
+      "symbol": "AuthflowState.input(_:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowState+Run.swift",
+      "line": 21,
+      "symbol": "AuthflowState.batchInput(_:handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowState+Run.swift",
+      "line": 31,
+      "symbol": "AuthflowState.refresh(handler:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowState.swift",
+      "line": 6,
+      "symbol": "AuthflowState.stateToken",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowState.swift",
+      "line": 9,
+      "symbol": "AuthflowState.name",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowState.swift",
+      "line": 10,
+      "symbol": "AuthflowState.action",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowState.swift",
+      "line": 11,
+      "symbol": "AuthflowState.isFinished",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/runner/work/authgear-sdk-ios/authgear-sdk-ios/Sources/authflow/AuthflowState.swift",
+      "line": 38,
+      "symbol": "AuthflowLoginLinkState.data",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
       "warning": "undocumented"
     }
   ],

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>AuthflowData Enumeration Reference</title>
+    <link rel="stylesheet" type="text/css" href="../css/jazzy.css" />
+    <link rel="stylesheet" type="text/css" href="../css/highlight.css" />
+    <meta charset='utf-8'>
+    <script src="../js/jquery.min.js" defer></script>
+    <script src="../js/jazzy.js" defer></script>
+    
+    <script src="../js/lunr.min.js" defer></script>
+    <script src="../js/typeahead.jquery.js" defer></script>
+    <script src="../js/jazzy.search.js" defer></script>
+  </head>
+  <body>
+    <a name="//apple_ref/swift/Enum/AuthflowData" class="dashAnchor"></a>
+    <a title="AuthflowData Enumeration Reference"></a>
+    <header>
+      <div class="content-wrapper">
+        <p><a href="../index.html">Authgear iOS SDK git-82864a29bbb4</a></p>
+        <div class="header-right">
+          <form role="search" action="../search.json">
+            <input type="text" placeholder="Search documentation" data-typeahead>
+          </form>
+        </div>
+      </div>
+    </header>
+    <div class="content-wrapper">
+      <p id="breadcrumbs">
+        <a href="../index.html">Authgear</a>
+        <img id="carat" src="../img/carat.png" alt=""/>
+        <a href="../Enums.html">Enumerations</a>
+        <img id="carat" src="../img/carat.png" alt=""/>
+        AuthflowData Enumeration Reference
+      </p>
+    </div>
+    <div class="content-wrapper">
+      <nav class="sidebar">
+        <ul class="nav-groups">
+          <li class="nav-group-name">
+            <a href="../Classes.html">Classes</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Classes/ASWebAuthenticationSessionUIImplementation.html">ASWebAuthenticationSessionUIImplementation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/AuthflowCancellable.html">AuthflowCancellable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/AuthflowLoginLinkState.html">AuthflowLoginLinkState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/AuthflowState.html">AuthflowState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/Authgear.html">Authgear</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/PersistentTokenStorage.html">PersistentTokenStorage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TransientTokenStorage.html">TransientTokenStorage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/s:8Authgear9UILocalesC">UILocales</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/WKWebViewUIImplementation.html">WKWebViewUIImplementation</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Enums.html">Enumerations</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Enums/AuthenticationPage.html">AuthenticationPage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthenticatorKind.html">AuthenticatorKind</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthenticatorType.html">AuthenticatorType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowAccountLinkingAction.html">AuthflowAccountLinkingAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowActionType.html">AuthflowActionType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowAuthentication.html">AuthflowAuthentication</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowBotProtectionProviderType.html">AuthflowBotProtectionProviderType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowData.html">AuthflowData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowDeliveryStatus.html">AuthflowDeliveryStatus</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowError.html">AuthflowError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowForceChangePasswordReason.html">AuthflowForceChangePasswordReason</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowFormFieldType.html">AuthflowFormFieldType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowIdentification.html">AuthflowIdentification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowOAuthProviderStatus.html">AuthflowOAuthProviderStatus</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowOOBChannel.html">AuthflowOOBChannel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowOTPForm.html">AuthflowOTPForm</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowType.html">AuthflowType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthgearError.html">AuthgearError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/BiometricAccessConstraint.html">BiometricAccessConstraint</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/BiometricLAPolicy.html">BiometricLAPolicy</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/ColorScheme.html">ColorScheme</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/PreAuthenticatedURLNotAllowedError.html">PreAuthenticatedURLNotAllowedError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/PromptOption.html">PromptOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/SessionState.html">SessionState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/SessionStateChangeReason.html">SessionStateChangeReason</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/SettingsAction.html">SettingsAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/SettingsPage.html">SettingsPage</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Protocols/AuthgearDelegate.html">AuthgearDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Protocols/TokenStorage.html">TokenStorage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Protocols/UIImplementation.html">UIImplementation</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Structs.html">Structures</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Structs/App2AppAuthenticateOptions.html">App2AppAuthenticateOptions</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/App2AppAuthenticateRequest.html">App2AppAuthenticateRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/App2AppOptions.html">App2AppOptions</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/Authenticator.html">Authenticator</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/Authflow.html">Authflow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountLinkingIdentificationData.html">AuthflowAccountLinkingIdentificationData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountLinkingOption.html">AuthflowAccountLinkingOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountRecoveryDestinationOption.html">AuthflowAccountRecoveryDestinationOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountRecoveryIdentificationData.html">AuthflowAccountRecoveryIdentificationData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountRecoveryIdentificationOption.html">AuthflowAccountRecoveryIdentificationOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountRecoverySelectDestinationData.html">AuthflowAccountRecoverySelectDestinationData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountRecoveryVerifyCodeData.html">AuthflowAccountRecoveryVerifyCodeData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAction.html">AuthflowAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAuthenticationData.html">AuthflowAuthenticationData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAuthenticationOption.html">AuthflowAuthenticationOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowBotProtection.html">AuthflowBotProtection</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowCreateAuthenticatorData.html">AuthflowCreateAuthenticatorData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowCreateAuthenticatorOption.html">AuthflowCreateAuthenticatorOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowCreateAuthenticatorTarget.html">AuthflowCreateAuthenticatorTarget</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowCreatePasskeyData.html">AuthflowCreatePasskeyData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowCreateTOTPData.html">AuthflowCreateTOTPData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowFillFormData.html">AuthflowFillFormData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowFinishedData.html">AuthflowFinishedData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowForm.html">AuthflowForm</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowFormField.html">AuthflowFormField</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowFormFieldConstraints.html">AuthflowFormFieldConstraints</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowIdentificationData.html">AuthflowIdentificationData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowIdentificationOption.html">AuthflowIdentificationOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowInput.html">AuthflowInput</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowNewPasswordData.html">AuthflowNewPasswordData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowOAuthData.html">AuthflowOAuthData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowPasswordHistory.html">AuthflowPasswordHistory</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowPasswordPolicy.html">AuthflowPasswordPolicy</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowSelectOOBOTPChannelsData.html">AuthflowSelectOOBOTPChannelsData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowVerifyOOBOTPData.html">AuthflowVerifyOOBOTPData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowViewRecoveryCodeData.html">AuthflowViewRecoveryCodeData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthgearExperimental.html">AuthgearExperimental</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthgearExperimental/AuthenticationRequest.html">– AuthenticationRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/OAuthError.html">OAuthError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/ServerError.html">ServerError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/UserInfo.html">UserInfo</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/UserInfoAddress.html">UserInfoAddress</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Typealiases.html">Type Aliases</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Typealiases.html#/s:8Authgear20URLCompletionHandlera">URLCompletionHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Typealiases.html#/s:8Authgear25UserInfoCompletionHandlera">UserInfoCompletionHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Typealiases.html#/s:8Authgear21VoidCompletionHandlera">VoidCompletionHandler</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <article class="main-content">
+        <section>
+          <section class="section">
+            <h1>AuthflowData</h1>
+              <div class="declaration">
+                <div class="language">
+                  
+                  <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">enum</span> <span class="kt">AuthflowData</span></code></pre>
+
+                </div>
+              </div>
+            <p>The data of the current step, <code>action.data</code>, typed by its <code>type</code>.</p>
+
+<p>Open: a later SDK may add cases in a minor release. Keep a <code>default</code> branch when switching over it.
+A data type this SDK does not know is <code>.unknown(type:)</code>; its fields are in <code><a href="../Structs/AuthflowAction.html#/s:8Authgear14AuthflowActionV7rawDataSDySSypGvp">AuthflowAction.rawData</a></code>.</p>
+
+          </section>
+          <section class="section task-group-section">
+            <div class="task-group">
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO014identificationC0yAcA0b14IdentificationC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/identificationData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO014identificationC0yAcA0b14IdentificationC0VcACmF">identificationData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">identificationData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowIdentificationData.html">AuthflowIdentificationData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO014authenticationC0yAcA0b14AuthenticationC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/authenticationData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO014authenticationC0yAcA0b14AuthenticationC0VcACmF">authenticationData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">authenticationData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowAuthenticationData.html">AuthflowAuthenticationData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO05oauthC0yAcA0b5OAuthC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/oauthData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO05oauthC0yAcA0b5OAuthC0VcACmF">oauthData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">oauthData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowOAuthData.html">AuthflowOAuthData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO028accountLinkingIdentificationC0yAcA0b7AccountefC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/accountLinkingIdentificationData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO028accountLinkingIdentificationC0yAcA0b7AccountefC0VcACmF">accountLinkingIdentificationData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">accountLinkingIdentificationData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowAccountLinkingIdentificationData.html">AuthflowAccountLinkingIdentificationData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO019createAuthenticatorC0yAcA0b6CreateeC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/createAuthenticatorData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO019createAuthenticatorC0yAcA0b6CreateeC0VcACmF">createAuthenticatorData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">createAuthenticatorData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowCreateAuthenticatorData.html">AuthflowCreateAuthenticatorData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO016viewRecoveryCodeC0yAcA0b4ViewefC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/viewRecoveryCodeData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO016viewRecoveryCodeC0yAcA0b4ViewefC0VcACmF">viewRecoveryCodeData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">viewRecoveryCodeData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowViewRecoveryCodeData.html">AuthflowViewRecoveryCodeData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO08fillFormC0yAcA0b4FilleC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/fillFormData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO08fillFormC0yAcA0b4FilleC0VcACmF">fillFormData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">fillFormData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowFillFormData.html">AuthflowFillFormData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO020selectOOBOTPChannelsC0yAcA0b6SelecteC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/selectOOBOTPChannelsData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO020selectOOBOTPChannelsC0yAcA0b6SelecteC0VcACmF">selectOOBOTPChannelsData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">selectOOBOTPChannelsData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowSelectOOBOTPChannelsData.html">AuthflowSelectOOBOTPChannelsData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO16verifyOOBOTPDatayAcA0b6VerifyE0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/verifyOOBOTPData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO16verifyOOBOTPDatayAcA0b6VerifyE0VcACmF">verifyOOBOTPData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">verifyOOBOTPData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowVerifyOOBOTPData.html">AuthflowVerifyOOBOTPData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO013createPasskeyC0yAcA0b6CreateeC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/createPasskeyData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO013createPasskeyC0yAcA0b6CreateeC0VcACmF">createPasskeyData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">createPasskeyData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowCreatePasskeyData.html">AuthflowCreatePasskeyData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO14createTOTPDatayAcA0b6CreateE0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/createTOTPData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO14createTOTPDatayAcA0b6CreateE0VcACmF">createTOTPData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">createTOTPData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowCreateTOTPData.html">AuthflowCreateTOTPData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO011newPasswordC0yAcA0b3NeweC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/newPasswordData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO011newPasswordC0yAcA0b3NeweC0VcACmF">newPasswordData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">newPasswordData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowNewPasswordData.html">AuthflowNewPasswordData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO029accountRecoveryIdentificationC0yAcA0b7AccountefC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/accountRecoveryIdentificationData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO029accountRecoveryIdentificationC0yAcA0b7AccountefC0VcACmF">accountRecoveryIdentificationData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">accountRecoveryIdentificationData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowAccountRecoveryIdentificationData.html">AuthflowAccountRecoveryIdentificationData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO032accountRecoverySelectDestinationC0yAcA0b7AccountefgC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/accountRecoverySelectDestinationData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO032accountRecoverySelectDestinationC0yAcA0b7AccountefgC0VcACmF">accountRecoverySelectDestinationData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">accountRecoverySelectDestinationData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowAccountRecoverySelectDestinationData.html">AuthflowAccountRecoverySelectDestinationData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO025accountRecoveryVerifyCodeC0yAcA0b7AccountefgC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/accountRecoveryVerifyCodeData(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO025accountRecoveryVerifyCodeC0yAcA0b7AccountefgC0VcACmF">accountRecoveryVerifyCodeData(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">accountRecoveryVerifyCodeData</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowAccountRecoveryVerifyCodeData.html">AuthflowAccountRecoveryVerifyCodeData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO8finishedyAcA0b8FinishedC0VcACmF"></a>
+                    <a name="//apple_ref/swift/Element/finished(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO8finishedyAcA0b8FinishedC0VcACmF">finished(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">finished</span><span class="p">(</span><span class="kt"><a href="../Structs/AuthflowFinishedData.html">AuthflowFinishedData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO5emptyyA2CmF"></a>
+                    <a name="//apple_ref/swift/Element/empty" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO5emptyyA2CmF">empty</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The step has no data. <code>action.identification</code> or <code>action.authentication</code> names the branch.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="n">empty</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear12AuthflowDataO7unknownyACSS_tcACmF"></a>
+                    <a name="//apple_ref/swift/Element/unknown(type:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear12AuthflowDataO7unknownyACSS_tcACmF">unknown(type:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="k">case</span> <span class="nf">unknown</span><span class="p">(</span><span class="nv">type</span><span class="p">:</span> <span class="kt">String</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+        <section id="footer">
+          <p>&copy; 2026 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2026-12-31)</p>
+          <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.5</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>

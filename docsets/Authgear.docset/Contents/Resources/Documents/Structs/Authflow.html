@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Authflow Structure Reference</title>
+    <link rel="stylesheet" type="text/css" href="../css/jazzy.css" />
+    <link rel="stylesheet" type="text/css" href="../css/highlight.css" />
+    <meta charset='utf-8'>
+    <script src="../js/jquery.min.js" defer></script>
+    <script src="../js/jazzy.js" defer></script>
+    
+    <script src="../js/lunr.min.js" defer></script>
+    <script src="../js/typeahead.jquery.js" defer></script>
+    <script src="../js/jazzy.search.js" defer></script>
+  </head>
+  <body>
+    <a name="//apple_ref/swift/Struct/Authflow" class="dashAnchor"></a>
+    <a title="Authflow Structure Reference"></a>
+    <header>
+      <div class="content-wrapper">
+        <p><a href="../index.html">Authgear iOS SDK git-82864a29bbb4</a></p>
+        <div class="header-right">
+          <form role="search" action="../search.json">
+            <input type="text" placeholder="Search documentation" data-typeahead>
+          </form>
+        </div>
+      </div>
+    </header>
+    <div class="content-wrapper">
+      <p id="breadcrumbs">
+        <a href="../index.html">Authgear</a>
+        <img id="carat" src="../img/carat.png" alt=""/>
+        <a href="../Structs.html">Structures</a>
+        <img id="carat" src="../img/carat.png" alt=""/>
+        Authflow Structure Reference
+      </p>
+    </div>
+    <div class="content-wrapper">
+      <nav class="sidebar">
+        <ul class="nav-groups">
+          <li class="nav-group-name">
+            <a href="../Classes.html">Classes</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Classes/ASWebAuthenticationSessionUIImplementation.html">ASWebAuthenticationSessionUIImplementation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/AuthflowCancellable.html">AuthflowCancellable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/AuthflowLoginLinkState.html">AuthflowLoginLinkState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/AuthflowState.html">AuthflowState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/Authgear.html">Authgear</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/PersistentTokenStorage.html">PersistentTokenStorage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TransientTokenStorage.html">TransientTokenStorage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/s:8Authgear9UILocalesC">UILocales</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/WKWebViewUIImplementation.html">WKWebViewUIImplementation</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Enums.html">Enumerations</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Enums/AuthenticationPage.html">AuthenticationPage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthenticatorKind.html">AuthenticatorKind</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthenticatorType.html">AuthenticatorType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowAccountLinkingAction.html">AuthflowAccountLinkingAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowActionType.html">AuthflowActionType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowAuthentication.html">AuthflowAuthentication</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowBotProtectionProviderType.html">AuthflowBotProtectionProviderType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowData.html">AuthflowData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowDeliveryStatus.html">AuthflowDeliveryStatus</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowError.html">AuthflowError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowForceChangePasswordReason.html">AuthflowForceChangePasswordReason</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowFormFieldType.html">AuthflowFormFieldType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowIdentification.html">AuthflowIdentification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowOAuthProviderStatus.html">AuthflowOAuthProviderStatus</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowOOBChannel.html">AuthflowOOBChannel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowOTPForm.html">AuthflowOTPForm</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthflowType.html">AuthflowType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/AuthgearError.html">AuthgearError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/BiometricAccessConstraint.html">BiometricAccessConstraint</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/BiometricLAPolicy.html">BiometricLAPolicy</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/ColorScheme.html">ColorScheme</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/PreAuthenticatedURLNotAllowedError.html">PreAuthenticatedURLNotAllowedError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/PromptOption.html">PromptOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/SessionState.html">SessionState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/SessionStateChangeReason.html">SessionStateChangeReason</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/SettingsAction.html">SettingsAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/SettingsPage.html">SettingsPage</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Protocols/AuthgearDelegate.html">AuthgearDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Protocols/TokenStorage.html">TokenStorage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Protocols/UIImplementation.html">UIImplementation</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Structs.html">Structures</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Structs/App2AppAuthenticateOptions.html">App2AppAuthenticateOptions</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/App2AppAuthenticateRequest.html">App2AppAuthenticateRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/App2AppOptions.html">App2AppOptions</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/Authenticator.html">Authenticator</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/Authflow.html">Authflow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountLinkingIdentificationData.html">AuthflowAccountLinkingIdentificationData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountLinkingOption.html">AuthflowAccountLinkingOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountRecoveryDestinationOption.html">AuthflowAccountRecoveryDestinationOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountRecoveryIdentificationData.html">AuthflowAccountRecoveryIdentificationData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountRecoveryIdentificationOption.html">AuthflowAccountRecoveryIdentificationOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountRecoverySelectDestinationData.html">AuthflowAccountRecoverySelectDestinationData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAccountRecoveryVerifyCodeData.html">AuthflowAccountRecoveryVerifyCodeData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAction.html">AuthflowAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAuthenticationData.html">AuthflowAuthenticationData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowAuthenticationOption.html">AuthflowAuthenticationOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowBotProtection.html">AuthflowBotProtection</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowCreateAuthenticatorData.html">AuthflowCreateAuthenticatorData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowCreateAuthenticatorOption.html">AuthflowCreateAuthenticatorOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowCreateAuthenticatorTarget.html">AuthflowCreateAuthenticatorTarget</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowCreatePasskeyData.html">AuthflowCreatePasskeyData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowCreateTOTPData.html">AuthflowCreateTOTPData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowFillFormData.html">AuthflowFillFormData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowFinishedData.html">AuthflowFinishedData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowForm.html">AuthflowForm</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowFormField.html">AuthflowFormField</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowFormFieldConstraints.html">AuthflowFormFieldConstraints</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowIdentificationData.html">AuthflowIdentificationData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowIdentificationOption.html">AuthflowIdentificationOption</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowInput.html">AuthflowInput</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowNewPasswordData.html">AuthflowNewPasswordData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowOAuthData.html">AuthflowOAuthData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowPasswordHistory.html">AuthflowPasswordHistory</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowPasswordPolicy.html">AuthflowPasswordPolicy</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowSelectOOBOTPChannelsData.html">AuthflowSelectOOBOTPChannelsData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowVerifyOOBOTPData.html">AuthflowVerifyOOBOTPData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthflowViewRecoveryCodeData.html">AuthflowViewRecoveryCodeData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthgearExperimental.html">AuthgearExperimental</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/AuthgearExperimental/AuthenticationRequest.html">– AuthenticationRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/OAuthError.html">OAuthError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/ServerError.html">ServerError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/UserInfo.html">UserInfo</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Structs/UserInfoAddress.html">UserInfoAddress</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Typealiases.html">Type Aliases</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Typealiases.html#/s:8Authgear20URLCompletionHandlera">URLCompletionHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Typealiases.html#/s:8Authgear25UserInfoCompletionHandlera">UserInfoCompletionHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Typealiases.html#/s:8Authgear21VoidCompletionHandlera">VoidCompletionHandler</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <article class="main-content">
+        <section>
+          <section class="section">
+            <h1>Authflow</h1>
+              <div class="declaration">
+                <div class="language">
+                  
+                  <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">struct</span> <span class="kt">Authflow</span></code></pre>
+
+                </div>
+              </div>
+            <p>Runs Authentication Flows in the app&rsquo;s own UI, without a browser.</p>
+
+<p>Start a flow, pass inputs to its states until it finishes, then pass the <code><a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a></code>
+to the finish method of the flow to sign the user in:</p>
+<pre class="highlight swift"><code><span class="k">var</span> <span class="nv">state</span> <span class="o">=</span> <span class="k">try</span> <span class="k">await</span> <span class="n">authgear</span><span class="o">.</span><span class="n">authflow</span><span class="o">.</span><span class="nf">login</span><span class="p">()</span>
+<span class="n">state</span> <span class="o">=</span> <span class="k">try</span> <span class="k">await</span> <span class="n">state</span><span class="o">.</span><span class="nf">input</span><span class="p">([</span><span class="s">"identification"</span><span class="p">:</span> <span class="s">"email"</span><span class="p">,</span> <span class="s">"login_id"</span><span class="p">:</span> <span class="n">email</span><span class="p">])</span>
+<span class="n">state</span> <span class="o">=</span> <span class="k">try</span> <span class="k">await</span> <span class="n">state</span><span class="o">.</span><span class="nf">input</span><span class="p">([</span><span class="s">"authentication"</span><span class="p">:</span> <span class="s">"primary_password"</span><span class="p">,</span> <span class="s">"password"</span><span class="p">:</span> <span class="n">password</span><span class="p">])</span>
+<span class="k">if</span> <span class="k">let</span> <span class="nv">finished</span> <span class="o">=</span> <span class="n">state</span> <span class="k">as?</span> <span class="kt">AuthflowFinishedState</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="nv">userInfo</span> <span class="o">=</span> <span class="k">try</span> <span class="k">await</span> <span class="n">authgear</span><span class="o">.</span><span class="n">authflow</span><span class="o">.</span><span class="nf">finishLogin</span><span class="p">(</span><span class="n">finished</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+
+<p>The client must be a first-party client, and the server must support the Pushed Authorization Request endpoint.</p>
+
+          </section>
+          <section class="section task-group-section">
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Start"></a>
+                <a name="//apple_ref/swift/Section/Start" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Start"></a>
+                  <h3 class="section-name"><span>Start</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV5login4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF"></a>
+                    <a name="//apple_ref/swift/Method/login(name:uiLocales:resource:scopes:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV5login4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF">login(name:<wbr>uiLocales:<wbr>resource:<wbr>scopes:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Starts a login flow.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">login</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">resource</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">scopes</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span></code></pre>
+
+                        </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>name</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The name of the flow in the project&rsquo;s configuration. Defaults to <code>default</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>uiLocales</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The languages of the messages the server sends, such as one-time passwords.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>resource</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Resource indicator (RFC 8707). Defaults to the <code>resource</code> given to <code>configure</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>scopes</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Scopes of the API Resource given in <code>resource</code>. Defaults to the <code>scopes</code> given to <code>configure</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV5login4name9uiLocales8resource6scopes7handlerySSSg_SaySSGSgAjLys6ResultOyAA0B5StateCs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/login(name:uiLocales:resource:scopes:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV5login4name9uiLocales8resource6scopes7handlerySSSg_SaySSGSgAjLys6ResultOyAA0B5StateCs5Error_pGctF">login(name:<wbr>uiLocales:<wbr>resource:<wbr>scopes:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">login</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">resource</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">scopes</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV6signup4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF"></a>
+                    <a name="//apple_ref/swift/Method/signup(name:uiLocales:resource:scopes:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV6signup4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF">signup(name:<wbr>uiLocales:<wbr>resource:<wbr>scopes:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Starts a signup flow. See <code><a href="../Structs/Authflow.html#/s:8Authgear8AuthflowV5login4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF">login(name:uiLocales:resource:scopes:)</a></code> for the parameters.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">signup</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">resource</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">scopes</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV6signup4name9uiLocales8resource6scopes7handlerySSSg_SaySSGSgAjLys6ResultOyAA0B5StateCs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/signup(name:uiLocales:resource:scopes:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV6signup4name9uiLocales8resource6scopes7handlerySSSg_SaySSGSgAjLys6ResultOyAA0B5StateCs5Error_pGctF">signup(name:<wbr>uiLocales:<wbr>resource:<wbr>scopes:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">signup</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">resource</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">scopes</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV11signupLogin4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF"></a>
+                    <a name="//apple_ref/swift/Method/signupLogin(name:uiLocales:resource:scopes:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV11signupLogin4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF">signupLogin(name:<wbr>uiLocales:<wbr>resource:<wbr>scopes:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Starts a flow that becomes a login or a signup flow, depending on whether the user exists.
+See <code><a href="../Structs/Authflow.html#/s:8Authgear8AuthflowV5login4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF">login(name:uiLocales:resource:scopes:)</a></code> for the parameters.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">signupLogin</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">resource</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">scopes</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV11signupLogin4name9uiLocales8resource6scopes7handlerySSSg_SaySSGSgAjLys6ResultOyAA0B5StateCs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/signupLogin(name:uiLocales:resource:scopes:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV11signupLogin4name9uiLocales8resource6scopes7handlerySSSg_SaySSGSgAjLys6ResultOyAA0B5StateCs5Error_pGctF">signupLogin(name:<wbr>uiLocales:<wbr>resource:<wbr>scopes:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">signupLogin</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">resource</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">scopes</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV6reauth4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF"></a>
+                    <a name="//apple_ref/swift/Method/reauth(name:uiLocales:resource:scopes:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV6reauth4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF">reauth(name:<wbr>uiLocales:<wbr>resource:<wbr>scopes:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Starts a flow that authenticates the signed-in user again. Call <code>refreshIDToken</code> first.
+Fails with <code><a href="../Enums/AuthgearError.html#/s:8Authgear0A5ErrorO19unauthenticatedUseryA2CmF">AuthgearError.unauthenticatedUser</a></code> when there is no ID token.
+See <code><a href="../Structs/Authflow.html#/s:8Authgear8AuthflowV5login4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF">login(name:uiLocales:resource:scopes:)</a></code> for the parameters.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">reauth</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">resource</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">scopes</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV6reauth4name9uiLocales8resource6scopes7handlerySSSg_SaySSGSgAjLys6ResultOyAA0B5StateCs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/reauth(name:uiLocales:resource:scopes:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV6reauth4name9uiLocales8resource6scopes7handlerySSSg_SaySSGSgAjLys6ResultOyAA0B5StateCs5Error_pGctF">reauth(name:<wbr>uiLocales:<wbr>resource:<wbr>scopes:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">reauth</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">resource</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">scopes</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV7promote4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF"></a>
+                    <a name="//apple_ref/swift/Method/promote(name:uiLocales:resource:scopes:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV7promote4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF">promote(name:<wbr>uiLocales:<wbr>resource:<wbr>scopes:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Starts a flow that promotes the anonymous user of this device to a normal user.
+Fails with <code><a href="../Enums/AuthgearError.html#/s:8Authgear0A5ErrorO21anonymousUserNotFoundyA2CmF">AuthgearError.anonymousUserNotFound</a></code> when this device has no anonymous user.
+See <code><a href="../Structs/Authflow.html#/s:8Authgear8AuthflowV5login4name9uiLocales8resource6scopesAA0B5StateCSSSg_SaySSGSgAkMtYaKF">login(name:uiLocales:resource:scopes:)</a></code> for the parameters.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">promote</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">resource</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">scopes</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV7promote4name9uiLocales8resource6scopes7handlerySSSg_SaySSGSgAjLys6ResultOyAA0B5StateCs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/promote(name:uiLocales:resource:scopes:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV7promote4name9uiLocales8resource6scopes7handlerySSSg_SaySSGSgAjLys6ResultOyAA0B5StateCs5Error_pGctF">promote(name:<wbr>uiLocales:<wbr>resource:<wbr>scopes:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">promote</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">resource</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">scopes</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV15accountRecovery4name9uiLocalesAA0B5StateCSSSg_SaySSGSgtYaKF"></a>
+                    <a name="//apple_ref/swift/Method/accountRecovery(name:uiLocales:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV15accountRecovery4name9uiLocalesAA0B5StateCSSSg_SaySSGSgtYaKF">accountRecovery(name:<wbr>uiLocales:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Starts a flow that resets a forgotten password. It issues no token: the flow is complete when
+<code>isFinished</code> is true, and has no finish method.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">accountRecovery</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV15accountRecovery4name9uiLocales7handlerySSSg_SaySSGSgys6ResultOyAA0B5StateCs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/accountRecovery(name:uiLocales:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV15accountRecovery4name9uiLocales7handlerySSSg_SaySSGSgys6ResultOyAA0B5StateCs5Error_pGctF">accountRecovery(name:<wbr>uiLocales:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">accountRecovery</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">uiLocales</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV23accountRecoveryWithLinkyAA0B5StateC10Foundation3URLVYaKF"></a>
+                    <a name="//apple_ref/swift/Method/accountRecoveryWithLink(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV23accountRecoveryWithLinkyAA0B5StateC10Foundation3URLVYaKF">accountRecoveryWithLink(_:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Continues an account recovery flow from the link the user received, and returns the state that
+sets the new password. The flow is found from the link, so no earlier state is needed.
+Fails with <code><a href="../Enums/AuthflowError.html#/s:8Authgear13AuthflowErrorO11invalidLinkyA2CmF">AuthflowError.invalidLink</a></code> when the link has no code.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">accountRecoveryWithLink</span><span class="p">(</span><span class="n">_</span> <span class="nv">link</span><span class="p">:</span> <span class="kt">URL</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV23accountRecoveryWithLink_7handlery10Foundation3URLV_ys6ResultOyAA0B5StateCs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/accountRecoveryWithLink(_:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV23accountRecoveryWithLink_7handlery10Foundation3URLV_ys6ResultOyAA0B5StateCs5Error_pGctF">accountRecoveryWithLink(_:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">accountRecoveryWithLink</span><span class="p">(</span><span class="n">_</span> <span class="nv">link</span><span class="p">:</span> <span class="kt">URL</span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Login%20link"></a>
+                <a name="//apple_ref/swift/Section/Login link" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Login%20link"></a>
+                  <h3 class="section-name"><span>Login link</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV16inspectLoginLinkyy10Foundation3URLVYaKF"></a>
+                    <a name="//apple_ref/swift/Method/inspectLoginLink(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV16inspectLoginLinkyy10Foundation3URLVYaKF">inspectLoginLink(_:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Checks that a login link can be approved, before asking the user to approve it.
+The link is the one the user opened, on any device; no flow on this device is needed.
+Fails with <code><a href="../Enums/AuthflowError.html#/s:8Authgear13AuthflowErrorO11invalidLinkyA2CmF">AuthflowError.invalidLink</a></code> when the link has no code, and with the server&rsquo;s error,
+such as <code>InvalidOTPCode</code>, when the link is invalid or has expired.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">inspectLoginLink</span><span class="p">(</span><span class="n">_</span> <span class="nv">link</span><span class="p">:</span> <span class="kt">URL</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV16inspectLoginLink_7handlery10Foundation3URLV_ys6ResultOyyts5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/inspectLoginLink(_:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV16inspectLoginLink_7handlery10Foundation3URLV_ys6ResultOyyts5Error_pGctF">inspectLoginLink(_:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">inspectLoginLink</span><span class="p">(</span><span class="n">_</span> <span class="nv">link</span><span class="p">:</span> <span class="kt">URL</span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt">Void</span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV16approveLoginLinkyy10Foundation3URLVYaKF"></a>
+                    <a name="//apple_ref/swift/Method/approveLoginLink(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV16approveLoginLinkyy10Foundation3URLVYaKF">approveLoginLink(_:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Approves a login link. The flow that sent it, on this or another device, can then continue:
+<code><a href="../Classes/AuthflowLoginLinkState.html#/s:8Authgear22AuthflowLoginLinkStateC07waitForcD8ApprovalAA0bE0CyYaKF">AuthflowLoginLinkState.waitForLoginLinkApproval()</a></code> returns. See <code><a href="../Structs/Authflow.html#/s:8Authgear8AuthflowV16inspectLoginLinkyy10Foundation3URLVYaKF">inspectLoginLink(_:)</a></code> for the errors.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">approveLoginLink</span><span class="p">(</span><span class="n">_</span> <span class="nv">link</span><span class="p">:</span> <span class="kt">URL</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV16approveLoginLink_7handlery10Foundation3URLV_ys6ResultOyyts5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/approveLoginLink(_:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV16approveLoginLink_7handlery10Foundation3URLV_ys6ResultOyyts5Error_pGctF">approveLoginLink(_:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">approveLoginLink</span><span class="p">(</span><span class="n">_</span> <span class="nv">link</span><span class="p">:</span> <span class="kt">URL</span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt">Void</span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Finish"></a>
+                <a name="//apple_ref/swift/Section/Finish" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Finish"></a>
+                  <h3 class="section-name"><span>Finish</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV11finishLoginyAA8UserInfoVAA0B13FinishedStateCYaKF"></a>
+                    <a name="//apple_ref/swift/Method/finishLogin(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV11finishLoginyAA8UserInfoVAA0B13FinishedStateCYaKF">finishLogin(_:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Signs the user in with a finished login flow.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">finishLogin</span><span class="p">(</span><span class="n">_</span> <span class="nv">state</span><span class="p">:</span> <span class="kt"><a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a></span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Structs/UserInfo.html">UserInfo</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV11finishLogin_7handleryAA0B13FinishedStateC_ys6ResultOyAA8UserInfoVs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/finishLogin(_:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV11finishLogin_7handleryAA0B13FinishedStateC_ys6ResultOyAA8UserInfoVs5Error_pGctF">finishLogin(_:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">finishLogin</span><span class="p">(</span><span class="n">_</span> <span class="nv">state</span><span class="p">:</span> <span class="kt"><a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a></span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Structs/UserInfo.html">UserInfo</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV12finishSignupyAA8UserInfoVAA0B13FinishedStateCYaKF"></a>
+                    <a name="//apple_ref/swift/Method/finishSignup(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV12finishSignupyAA8UserInfoVAA0B13FinishedStateCYaKF">finishSignup(_:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Signs the user in with a finished signup flow.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">finishSignup</span><span class="p">(</span><span class="n">_</span> <span class="nv">state</span><span class="p">:</span> <span class="kt"><a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a></span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Structs/UserInfo.html">UserInfo</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV12finishSignup_7handleryAA0B13FinishedStateC_ys6ResultOyAA8UserInfoVs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/finishSignup(_:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV12finishSignup_7handleryAA0B13FinishedStateC_ys6ResultOyAA8UserInfoVs5Error_pGctF">finishSignup(_:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">finishSignup</span><span class="p">(</span><span class="n">_</span> <span class="nv">state</span><span class="p">:</span> <span class="kt"><a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a></span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Structs/UserInfo.html">UserInfo</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV17finishSignupLoginyAA8UserInfoVAA0B13FinishedStateCYaKF"></a>
+                    <a name="//apple_ref/swift/Method/finishSignupLogin(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV17finishSignupLoginyAA8UserInfoVAA0B13FinishedStateCYaKF">finishSignupLogin(_:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Signs the user in with a finished flow started with <code>signupLogin</code>, whether it became a login or a signup.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">finishSignupLogin</span><span class="p">(</span><span class="n">_</span> <span class="nv">state</span><span class="p">:</span> <span class="kt"><a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a></span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Structs/UserInfo.html">UserInfo</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV17finishSignupLogin_7handleryAA0B13FinishedStateC_ys6ResultOyAA8UserInfoVs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/finishSignupLogin(_:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV17finishSignupLogin_7handleryAA0B13FinishedStateC_ys6ResultOyAA8UserInfoVs5Error_pGctF">finishSignupLogin(_:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">finishSignupLogin</span><span class="p">(</span><span class="n">_</span> <span class="nv">state</span><span class="p">:</span> <span class="kt"><a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a></span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Structs/UserInfo.html">UserInfo</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV12finishReauthyAA8UserInfoVAA0B13FinishedStateCYaKF"></a>
+                    <a name="//apple_ref/swift/Method/finishReauth(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV12finishReauthyAA8UserInfoVAA0B13FinishedStateCYaKF">finishReauth(_:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Completes reauthentication with a finished reauth flow. The session is kept; only the ID token is replaced.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">finishReauth</span><span class="p">(</span><span class="n">_</span> <span class="nv">state</span><span class="p">:</span> <span class="kt"><a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a></span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Structs/UserInfo.html">UserInfo</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV12finishReauth_7handleryAA0B13FinishedStateC_ys6ResultOyAA8UserInfoVs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/finishReauth(_:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV12finishReauth_7handleryAA0B13FinishedStateC_ys6ResultOyAA8UserInfoVs5Error_pGctF">finishReauth(_:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">finishReauth</span><span class="p">(</span><span class="n">_</span> <span class="nv">state</span><span class="p">:</span> <span class="kt"><a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a></span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Structs/UserInfo.html">UserInfo</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV13finishPromoteyAA8UserInfoVAA0B13FinishedStateCYaKF"></a>
+                    <a name="//apple_ref/swift/Method/finishPromote(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV13finishPromoteyAA8UserInfoVAA0B13FinishedStateCYaKF">finishPromote(_:<wbr>)</a>
+                    </code>
+                      <span class="declaration-note">
+                        Asynchronous
+                      </span>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Signs the promoted user in with a finished promote flow.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">finishPromote</span><span class="p">(</span><span class="n">_</span> <span class="nv">state</span><span class="p">:</span> <span class="kt"><a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a></span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Structs/UserInfo.html">UserInfo</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV13finishPromote_7handleryAA0B13FinishedStateC_ys6ResultOyAA8UserInfoVs5Error_pGctF"></a>
+                    <a name="//apple_ref/swift/Method/finishPromote(_:handler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV13finishPromote_7handleryAA0B13FinishedStateC_ys6ResultOyAA8UserInfoVs5Error_pGctF">finishPromote(_:<wbr>handler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">finishPromote</span><span class="p">(</span><span class="n">_</span> <span class="nv">state</span><span class="p">:</span> <span class="kt"><a href="../Classes.html#/s:8Authgear21AuthflowFinishedStateC">AuthflowFinishedState</a></span><span class="p">,</span> <span class="nv">handler</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt"><a href="../Structs/UserInfo.html">UserInfo</a></span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Restore"></a>
+                <a name="//apple_ref/swift/Section/Restore" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Restore"></a>
+                  <h3 class="section-name"><span>Restore</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:8Authgear8AuthflowV7restoreyAA0B5StateCSSKF"></a>
+                    <a name="//apple_ref/swift/Method/restore(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:8Authgear8AuthflowV7restoreyAA0B5StateCSSKF">restore(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Restores a state saved with <code><a href="../Classes/AuthflowState.html#/s:8Authgear13AuthflowStateC9serializeSSyF">AuthflowState.serialize()</a></code>, such as after the app is relaunched.
+Fails with <code><a href="../Enums/AuthflowError.html#/s:8Authgear13AuthflowErrorO22invalidSerializedStateyA2CmF">AuthflowError.invalidSerializedState</a></code> when the string cannot be read, such as one saved
+by an older SDK. Start a new flow then.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">restore</span><span class="p">(</span><span class="n">_</span> <span class="nv">serialized</span><span class="p">:</span> <span class="kt">String</span><span class="p">)</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/AuthflowState.html">AuthflowState</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+        <section id="footer">
+          <p>&copy; 2026 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2026-12-31)</p>
+          <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.5</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>
